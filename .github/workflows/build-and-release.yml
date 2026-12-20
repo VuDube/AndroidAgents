@@ -200,6 +200,45 @@ jobs:
           test -f core/opencode.tar.gz || test -f core/opencode
           ls -la core/
 
+      - name: Provision AArch64 Android cross-compile shims (openclaw)
+        if: matrix.slug == 'openclaw-android'
+        run: |
+          set -euo pipefail
+          # build/phases/03-rust-bootstrap.sh always compiles libow_bootstrap.so
+          # with bare clang/rustc and Termux TMPDIR/PREFIX fallbacks (the author
+          # builds on-device, host == target). On x86_64 runners that means
+          # (a) mkdir into /data/user/0/... -> EACCES and (b) a WRONG-ARCH x86
+          # lib. Fix, without touching the vendored tree: real AArch64-Android
+          # cross-compilation through NDK driver shims plus a Termux-shaped
+          # PREFIX (include/jni.h + tmp/). The vendored prebuilt/arm64-v8a
+          # libzstd.so is linked verbatim by the phase (-L), unchanged.
+          NDK_ROOT="${ANDROID_NDK_ROOT:-${ANDROID_NDK:-${ANDROID_NDK_HOME:-}}}"
+          if [ -z "$NDK_ROOT" ] || [ ! -d "$NDK_ROOT" ]; then
+            NDK_ROOT="$(ls -d "${ANDROID_HOME:-/usr/local/lib/android/sdk}"/ndk/* 2>/dev/null | sort -V | tail -1 || true)"
+          fi
+          test -d "$NDK_ROOT" || { echo "::error::Android NDK not found on runner"; exit 1; }
+          NDK_BIN="$NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          test -x "$NDK_BIN/clang" || { echo "::error::NDK clang missing at $NDK_BIN"; exit 1; }
+          echo "NDK: $NDK_ROOT"
+
+          PREFIX="$RUNNER_TEMP/ow-prefix"
+          mkdir -p "$PREFIX/include" "$PREFIX/tmp"
+          JNI_H="$NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/jni.h"
+          test -f "$JNI_H" || { echo "::error::jni.h missing in NDK sysroot"; exit 1; }
+          cp -f "$JNI_H" "$PREFIX/include/jni.h"
+
+          SHIM="$RUNNER_TEMP/cross-shim"
+          mkdir -p "$SHIM"
+          printf '#!/usr/bin/env bash\nexec "%s/clang" --target=aarch64-linux-android28 "$@"\n' "$NDK_BIN" > "$SHIM/clang"
+          REAL_RUSTC="$(command -v rustc)"
+          test -n "$REAL_RUSTC" || { echo "::error::rustc not found"; exit 1; }
+          printf '#!/usr/bin/env bash\nexec "%s" --target aarch64-linux-android -C linker="%s/aarch64-linux-android28-clang" "$@"\n' "$REAL_RUSTC" "$NDK_BIN" > "$SHIM/rustc"
+          chmod +x "$SHIM/clang" "$SHIM/rustc"
+          "$SHIM/clang" --version | head -1
+          "$SHIM/rustc" --version
+          echo "OW_PREFIX=$PREFIX" >> "$GITHUB_ENV"
+          echo "$SHIM" >> "$GITHUB_PATH"
+
       - name: Guard - app imported?
         run: |
           test -d "agents/${{ matrix.slug }}" || {
@@ -208,6 +247,9 @@ jobs:
           }
 
       - name: Build (zero-Gradle deterministic pipeline)
+        env:
+          TMPDIR: ${{ runner.temp }}
+          PREFIX: ${{ env.OW_PREFIX }}
         run: |
           set -euo pipefail
           cd "agents/${{ matrix.slug }}"
@@ -234,6 +276,16 @@ jobs:
             exit 1
           }
           ls -la "dist/${{ matrix.slug }}"
+          # Arch gate: the cross-compiled bootstrap engine must be ARM64,
+          # never the runner's x86_64 host architecture.
+          if [ "${{ matrix.slug }}" = "openclaw-android" ]; then
+            LIB="agents/openclaw-android/build/apk/lib/arm64-v8a/libow_bootstrap.so"
+            test -f "$LIB" || { echo "::error::staged bootstrap lib missing: $LIB"; exit 1; }
+            file "$LIB" | grep -qi 'ARM aarch64' || {
+              echo "::error::libow_bootstrap.so is NOT aarch64:"; file "$LIB"; exit 1;
+            }
+            echo "arch gate OK: $(file -b "$LIB" | cut -c1-80)"
+          fi
 
       - name: Upload artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
