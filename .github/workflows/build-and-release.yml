@@ -334,11 +334,18 @@ jobs:
             rm -f "$RUNNER_TEMP/identity.keystore"
             echo "persistent" > "dist/${{ matrix.slug }}/SIGNING-${{ matrix.slug }}.txt"
             for APK in "dist/${{ matrix.slug }}/"*.apk; do
-              apksigner verify --print-certs "$APK" > "dist/${{ matrix.slug }}/CERTS-${{ matrix.slug }}.txt"
-              grep "SHA-256 fingerprint" "dist/${{ matrix.slug }}/CERTS-${{ matrix.slug }}.txt" \
-                | sed "s|^|$(basename "$APK")  |"
+              CERTS="dist/${{ matrix.slug }}/CERTS-${{ matrix.slug }}.txt"
+              # apksigner prints 'Signer #1 certificate SHA-256 digest:' (its own
+              # wording - keytool says 'fingerprint'); grep the tool-agnostic
+              # 'SHA-256' and keep ALL verify output visible via tee so no
+              # failure mode is silent.
+              if ! apksigner verify --print-certs "$APK" 2>&1 | tee "$CERTS"; then
+                echo "::error::apksigner verify failed for $(basename "$APK") - CERTS output above"
+                exit 1
+              fi
+              grep "SHA-256" "$CERTS" | head -1 | sed "s|^|$(basename "$APK")  |" || true
             done
-            echo "signing mode: persistent identity [$KS_ALIAS]"
+            echo "signing mode: persistent identity (alias masked by Actions)"
           else
             echo "evaluation" > "dist/${{ matrix.slug }}/SIGNING-${{ matrix.slug }}.txt"
             echo "signing mode: evaluation (bootstrap secrets absent) - debug-signed per signing/README.md"
@@ -408,7 +415,7 @@ jobs:
               echo
               for f in CERTS-*.txt; do
                 SLUG="${f#CERTS-}"; SLUG="${SLUG%.txt}"
-                FP="$(grep -m1 'SHA-256 fingerprint' "$f" | sed 's/.*fingerprint: *//')"
+                FP="$(grep -m1 'SHA-256' "$f" | sed 's/^.*SHA-256[^:]*: *//')"
                 [ -n "$FP" ] && echo "- $SLUG: \`$FP\`"
               done
               echo
