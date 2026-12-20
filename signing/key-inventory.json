@@ -1,0 +1,48 @@
+{
+  "schema": "androidagents.key-inventory/1",
+  "authority": "APEX Product Brief sections 15.5-15.6; signing/README.md",
+  "provisioned_by": "signing-bootstrap.yml run 50657884414 (workflow_dispatch, 2026-12-20T17:38:27Z, GREEN)",
+  "provisioning_note": "One RSA-4096 keystore per app (PKCS12, 30-year validity), stored as encrypted GitHub Actions secrets AA_<APP>_KEYSTORE_B64 / AA_<APP>_KEYSTORE_PASS / AA_<APP>_KEY_ALIAS. Key material never leaves Actions secrets; this file records only public certificate fingerprints.",
+  "fingerprint_source": "apksigner verify --print-certs on the shipped APKs of release unified-10 (run 50659506772) - the restore test: secrets decoded from Actions secrets, signatures verified, fingerprints published in the release notes.",
+  "secrets_dependency": "If the AA_* secrets are deleted without an encrypted backup of the key material, these identities are unrecoverable; a re-bootstrap generates NEW identities and requires a one-time reinstall on devices (discontinuity notice per signing/README.md).",
+  "apps": [
+    {
+      "slug": "openclaw-android",
+      "secrets_prefix": "AA_OPENCLAW",
+      "key_alias": "openclaw-release",
+      "cert_sha256": "ed009d8627f215f1132875fc98bf8e7c724a4a2188897e333bbd38216493936a"
+    },
+    {
+      "slug": "kilo-android",
+      "secrets_prefix": "AA_KILO",
+      "key_alias": "kilo-release",
+      "cert_sha256": "7c921b4ff2f09f40fecf9689ed54fcd4e35878d32b3c921acfdc26d5d6031e63"
+    },
+    {
+      "slug": "opencode-android",
+      "secrets_prefix": "AA_OPENCODE",
+      "key_alias": "opencode-release",
+      "cert_sha256": "22426802185dc9f726639d360384d7f878f6506997725a57702901b40612a0c3"
+    },
+    {
+      "slug": "zcode-android",
+      "secrets_prefix": "AA_ZCODE",
+      "key_alias": "zcode-release",
+      "cert_sha256": "9f1b7637516262cded0f2310898a279edd2e0e1713b32f25b0cdd10c2ff2cc89"
+    },
+    {
+      "slug": "antigravity-android",
+      "secrets_prefix": "AA_ANTIGRAVITY",
+      "key_alias": "antigravity-release",
+      "cert_sha256": "89707cad07e43514e8dae209db4d730c1a67f71eb4ce6f1b9b9e14e323b98d41"
+    }
+  ],
+  "verification_history": [
+    {
+      "release": "unified-10",
+      "run": 50659506772,
+      "date": "2026-12-20",
+      "result": "all five APKs signed with the persistent identities; fingerprints embedded in release notes"
+    }
+  ]
+}
