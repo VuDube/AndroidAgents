@@ -232,6 +232,11 @@ jobs:
           printf '#!/usr/bin/env bash\nexec "%s/clang" --target=aarch64-linux-android28 "$@"\n' "$NDK_BIN" > "$SHIM/clang"
           REAL_RUSTC="$(command -v rustc)"
           test -n "$REAL_RUSTC" || { echo "::error::rustc not found"; exit 1; }
+          # The android target std must be installed or rustc aborts with E0463.
+          rustup target add aarch64-linux-android
+          rustup target list --installed | grep -q '^aarch64-linux-android$' || {
+            echo "::error::aarch64-linux-android target not installed"; exit 1;
+          }
           printf '#!/usr/bin/env bash\nexec "%s" --target aarch64-linux-android -C linker="%s/aarch64-linux-android28-clang" "$@"\n' "$REAL_RUSTC" "$NDK_BIN" > "$SHIM/rustc"
           chmod +x "$SHIM/clang" "$SHIM/rustc"
           "$SHIM/clang" --version | head -1
