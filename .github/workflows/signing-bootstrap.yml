@@ -1,0 +1,116 @@
+name: signing-bootstrap
+
+# One-time authorized bootstrap of persistent per-app signing identities
+# (APEX Product Brief section 15.5). Mirrors APEX-AI-OS-VAULT signing-bootstrap.
+#
+# Owner procedure (one time):
+#   1. Settings -> Secrets and variables -> Actions -> New repository secret
+#      Name: BOOTSTRAP_TOKEN  Value: a fine-grained PAT with this repo's
+#      "Actions: write" (Secrets: write via Actions) permission, short expiry.
+#   2. Actions -> signing-bootstrap -> Run workflow.
+#   3. Delete/revoke BOOTSTRAP_TOKEN immediately after the run succeeds.
+#
+# The workflow generates one RSA-4096 keystore per app (validity 30 years),
+# stores each as encrypted GitHub Actions secrets, and prints certificate
+# fingerprints for the release-verification record. Key material never touches
+# git, logs or artifacts.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: signing-bootstrap
+  cancel-in-progress: false
+
+jobs:
+  bootstrap:
+    name: "Generate and store persistent signing identities"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: signing
+    steps:
+      - name: Check bootstrap authorization
+        env:
+          BOOTSTRAP_TOKEN: ${{ secrets.BOOTSTRAP_TOKEN }}
+        run: |
+          if [ -z "$BOOTSTRAP_TOKEN" ]; then
+            echo "FATAL: BOOTSTRAP_TOKEN secret is not set. Add it as a repository secret first."
+            echo "See this workflow's header comment for the exact procedure."
+            exit 1
+          fi
+
+      - name: Generate per-app RSA-4096 keystores
+        env:
+          BOOTSTRAP_TOKEN: ${{ secrets.BOOTSTRAP_TOKEN }}
+        run: |
+          set -euo pipefail
+          KS="$RUNNER_TEMP/keystores"
+          mkdir -p "$KS"
+          for slug in OPENCLAW KILO OPENCODE ZCODE ANTIGRAVITY; do
+            PASS="$(python3 -c "import secrets; print(secrets.token_urlsafe(32))")"
+            keytool -genkeypair \
+              -keystore "$KS/$slug.keystore" -storetype PKCS12 \
+              -alias "$slug-release" -keyalg RSA -keysize 4096 -validity 10950 \
+              -storepass "$PASS" -keypass "$PASS" \
+              -dname "CN=AndroidAgents $slug Release, O=VuDube" >/dev/null 2>&1
+            base64 -w0 "$KS/$slug.keystore" > "$KS/$slug.keystore.b64"
+            echo "$PASS" > "$KS/$slug.pass"
+            echo "$slug keystore generated (fingerprint below)"
+            keytool -list -keystore "$KS/$slug.keystore" -storepass "$PASS" -alias "$slug-release" \
+              | grep -E "SHA256:" || true
+          done
+
+      - name: Store identities as encrypted repository secrets
+        env:
+          BOOTSTRAP_TOKEN: ${{ secrets.BOOTSTRAP_TOKEN }}
+        run: |
+          set -euo pipefail
+          pip install --quiet pynacl requests
+          python3 - <<'PY'
+          import base64, os, sys, requests
+          from nacl import encoding, public
+          from nacl.public import SealedBox
+
+          token = os.environ["BOOTSTRAP_TOKEN"]
+          repo = "${{ github.repository }}"
+          api = f"https://api.github.com/repos/{repo}/actions/secrets"
+          headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                     "X-GitHub-Api-Version": "2022-11-28"}
+
+          pk = requests.get(api + "/public-key", headers=headers, timeout=30)
+          pk.raise_for_status()
+          key = public.PublicKey(pk.json()["key"].encode("utf-8"), encoding.Base64Encoder())
+          box = SealedBox(key)
+
+          ks_dir = os.path.join(os.environ["RUNNER_TEMP"], "keystores")
+          for slug in ("OPENCLAW", "KILO", "OPENCODE", "ZCODE", "ANTIGRAVITY"):
+              items = {
+                  f"AA_{slug}_KEYSTORE_B64": open(f"{ks_dir}/{slug}.keystore.b64").read().strip(),
+                  f"AA_{slug}_KEYSTORE_PASS": open(f"{ks_dir}/{slug}.pass").read().strip(),
+                  f"AA_{slug}_KEY_ALIAS": f"{slug.lower()}-release",
+              }
+              for name, value in items.items():
+                  enc = box.encrypt(value.encode("utf-8"))
+                  r = requests.put(f"{api}/{name}", headers=headers, timeout=30, json={
+                      "encrypted_value": base64.b64encode(enc).decode("utf-8"),
+                      "key_id": pk.json()["key_id"]})
+                  r.raise_for_status()
+                  print(f"stored secret: {name}")
+          print("All 15 signing secrets stored.")
+          PY
+
+      - name: Record certificate fingerprints
+        run: |
+          set -euo pipefail
+          KS="$RUNNER_TEMP/keystores"
+          for slug in OPENCLAW KILO OPENCODE ZCODE ANTIGRAVITY; do
+            echo "## $slug" >> "$GITHUB_STEP_SUMMARY"
+            keytool -list -keystore "$KS/$slug.keystore" -storepass "$(cat "$KS/$slug.pass")" \
+              -alias "$slug-release" 2>/dev/null | grep -E "SHA256:" >> "$GITHUB_STEP_SUMMARY" || true
+          done
+          echo "Fingerprints recorded in the job summary. Store them with your release-verification records."
+          rm -rf "$KS"
+          echo "Local keystore material destroyed. Secrets persist encrypted in GitHub Actions."
