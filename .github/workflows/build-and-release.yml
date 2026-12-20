@@ -1,0 +1,179 @@
+name: build-and-release
+
+# Builds all five vendored ARM64 Android apps (zero-Gradle deterministic
+# pipelines) and publishes them as raw .apk assets on a GitHub Release.
+#
+# Triggers:
+#   - workflow_run: automatically after a successful import-upstream run
+#     (this is the only way to react to GITHUB_TOKEN-pushed import commits,
+#     which deliberately do not trigger workflows directly)
+#   - workflow_dispatch: manual full rebuild + release
+#   - push of v* tags: tagged releases
+
+on:
+  workflow_run:
+    workflows: ["import-upstream"]
+    types: [completed]
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-and-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: "Build ${{ matrix.slug }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: openclaw-android
+            python: "3.11"
+          - slug: kilo-android
+            python: "3.14"   # compression.zstd (PEP 784) required by build.py
+          - slug: opencode-android
+            python: "3.11"
+          - slug: zcode-android
+            python: "3.11"
+          - slug: antigravity-android
+            python: "3.11"
+    steps:
+      - name: Check out unified tree
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event_name == 'push' && github.ref || 'refs/heads/main' }}
+
+      - name: Set up Python ${{ matrix.python }}
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install host toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends zstd patchelf rustc clang
+
+      - name: Put Android build-tools on PATH
+        run: |
+          set -euo pipefail
+          BT="$(ls -d "${ANDROID_HOME:-/usr/local/lib/android/sdk}"/build-tools/* | sort -V | tail -1)"
+          echo "$BT" >> "$GITHUB_PATH"
+          echo "build-tools: $BT"
+          "$BT/aapt" version
+
+      - name: Ensure debug keystore exists (sideload-signable builds)
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.android"
+          if [ ! -f "$HOME/.android/debug.keystore" ]; then
+            keytool -genkeypair -keystore "$HOME/.android/debug.keystore" -storetype PKCS12 \
+              -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass android -keypass android \
+              -dname "CN=Android Debug,O=Android,C=US" >/dev/null 2>&1
+            echo "debug keystore generated"
+          fi
+
+      - name: Guard - app imported?
+        run: |
+          test -d "agents/${{ matrix.slug }}" || {
+            echo "::notice::${{ matrix.slug }} not imported yet - skipping build"
+            exit 78
+          }
+
+      - name: Build (zero-Gradle deterministic pipeline)
+        run: |
+          set -euo pipefail
+          cd "agents/${{ matrix.slug }}"
+          if [ -f build.sh ]; then
+            ./build.sh
+          else
+            python3 build.py
+          fi
+          ls -la dist/
+
+      - name: Collect APK artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p "dist/${{ matrix.slug }}"
+          find "agents/${{ matrix.slug }}/dist" -maxdepth 1 -name '*.apk' \
+            -exec cp {} "dist/${{ matrix.slug }}/" \;
+          test -n "$(ls -A "dist/${{ matrix.slug }}" 2>/dev/null)" || {
+            echo "::error::FATAL: no APK produced for ${{ matrix.slug }}"
+            exit 1
+          }
+          ls -la "dist/${{ matrix.slug }}"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: apk-${{ matrix.slug }}
+          path: dist/${{ matrix.slug }}
+          retention-days: 7
+
+  release:
+    name: "Publish GitHub Release (raw APKs)"
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Download all APK artifacts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: apk-*
+          merge-multiple: true
+          path: dist
+
+      - name: Guard - artifacts present?
+        run: |
+          test -n "$(ls -A dist 2>/dev/null)" || {
+            echo "::notice::no APK artifacts - nothing to release"
+            exit 78
+          }
+
+      - name: Checksums + release notes
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum *.apk > SHA256SUMS.txt
+          {
+            echo "## AndroidAgents unified build"
+            echo
+            echo "All five vendored agent apps, built in CI from the pinned upstream import (byte-identical mirrors; see \`manifests/upstream-pins.json\`, \`manifests/import-state.json\` and \`docs/FORENSIC-AUDIT.md\`)."
+            echo
+            echo "- APKs are **debug-signed evaluation builds**: sideload-ready, but uninstall/reinstall between builds (persistent per-app signing identities come from the one-time signing bootstrap - see \`signing/README.md\`)."
+            echo "- arm64-v8a only; Android 9+ (API 28), Antigravity Android 7+ (API 24). Install guide: \`docs/NOOB-QUICKSTART.md\`; Redmi 15C acceptance: \`docs/RELEASES.md\`."
+            echo
+            echo "### SHA-256 checksums"
+            echo "```"
+            cat SHA256SUMS.txt
+            echo "```"
+            echo
+            echo "The five applications are created and engineered by [Yhoanes](https://github.com/Yhoanes) - upstream repositories and official releases are linked in \`ATTRIBUTION.md\`."
+          } > RELEASE-NOTES.md
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@72f2c25fcb47643c292f7107632f7a47c1df5cd8 # v2.3.2
+        with:
+          tag_name: unified-${{ github.run_number }}
+          name: "AndroidAgents unified apps - build ${{ github.run_number }}"
+          body_path: dist/RELEASE-NOTES.md
+          files: |
+            dist/*.apk
+            dist/SHA256SUMS.txt
+          fail_on_unmatched_files: true
