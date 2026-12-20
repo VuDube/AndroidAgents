@@ -87,9 +87,13 @@ jobs:
             echo "debug keystore generated"
           fi
 
-      - name: Install qemu-user-static (antigravity arm64 core cert capture)
+      - name: Install qemu-user (antigravity arm64 core cert capture)
         if: matrix.slug == 'antigravity-android'
-        run: sudo apt-get install -y --no-install-recommends qemu-user-static
+        run: |
+          # ubuntu-latest (26.04) dropped the qemu-user-static package name;
+          # qemu-user provides /usr/bin/qemu-aarch64. Older images keep -static.
+          sudo apt-get install -y --no-install-recommends qemu-user \
+            || sudo apt-get install -y --no-install-recommends qemu-user-static
 
       - name: Inject core-cert capture phase (antigravity)
         if: matrix.slug == 'antigravity-android'
@@ -106,8 +110,8 @@ jobs:
           # $TARGET_RES/raw/agy_core_cert.pem before aapt runs. Fails closed - no
           # placeholder certs, no silent passes.
           log "[5c/9] capture core TLS certificate -> res/raw/agy_core_cert.pem"
-          QEMU="$(command -v qemu-aarch64-static || true)"
-          [ -n "$QEMU" ] || die "qemu-aarch64-static not installed (job must install qemu-user-static before build.sh)"
+          QEMU="$(command -v qemu-aarch64-static || command -v qemu-aarch64 || true)"
+          [ -n "$QEMU" ] || die "qemu-aarch64 not available (job must install qemu-user or qemu-user-static before build.sh)"
           CORE_BIN="$RT/bin/liblanguage_server.so"
           LOADER="$RT/bin/libloader.so"
           LIBDIR="$RT/lib"
@@ -155,6 +159,46 @@ jobs:
           log "  captured: $(openssl x509 -in "$CERT_OUT" -noout -subject)"
           log "  wrote $CERT_OUT ($(wc -c < "$CERT_OUT") bytes)"
           PHASE
+
+      - name: Provision core archive from pinned upstream release (openclaw)
+        if: matrix.slug == 'openclaw-android'
+        run: |
+          set -euo pipefail
+          # core/openclaw-core.tar.zst is kept out of the upstream git tree (166 MB
+          # Node+OpenClaw bundle); the author's local builds place it in core/. The
+          # pinned upstream release APK (tag matches manifests/upstream-pins.json
+          # release_pin) ships the identical archive at
+          # assets/core-archive/openclaw-core.tar.zst - extract it into the working
+          # tree (vendored git tree untouched). The build phase then verifies the
+          # archive fail-closed: zstd integrity, required entries, ELF64 AArch64
+          # header.
+          TAG="v2026.12.1-r1"
+          APK="OpenClaw-${TAG}.apk"
+          URL="https://github.com/Yhoanes/openclaw-android/releases/download/${TAG}/${APK}"
+          echo "provisioning core from pinned upstream release: $URL"
+          curl -sL --fail --retry 3 -o "$RUNNER_TEMP/$APK" "$URL"
+          unzip -o -q "$RUNNER_TEMP/$APK" "assets/core-archive/*" -d "$RUNNER_TEMP/apkx"
+          mkdir -p agents/openclaw-android/core
+          find "$RUNNER_TEMP/apkx/assets/core-archive" -maxdepth 1 -type f \
+            -exec cp {} agents/openclaw-android/core/ \;
+          test -f agents/openclaw-android/core/openclaw-core.tar.zst
+          ls -la agents/openclaw-android/core/
+
+      - name: Stage opencode core from in-tree archive (prereq gate compatibility)
+        if: matrix.slug == 'opencode-android'
+        run: |
+          set -euo pipefail
+          cd agents/opencode-android
+          # The vendored tree ships core/opencode.tar.xz and build/phases/01-stage-core.sh
+          # handles .tar.xz - but build/lib/prereqs.sh:13 only gates on the binary or
+          # .tar.gz (upstream inconsistency). Convert in the working tree only; the
+          # vendored git tree and import manifests stay byte-identical.
+          if [ ! -f core/opencode ] && [ ! -f core/opencode.tar.gz ] && [ -f core/opencode.tar.xz ]; then
+            echo "converting core/opencode.tar.xz -> core/opencode.tar.gz (working tree only)"
+            xz -dc core/opencode.tar.xz | gzip -9 > core/opencode.tar.gz
+          fi
+          test -f core/opencode.tar.gz || test -f core/opencode
+          ls -la core/
 
       - name: Guard - app imported?
         run: |
