@@ -65,7 +65,7 @@ jobs:
       - name: Install host toolchain
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends zstd patchelf rustc clang
+          sudo apt-get install -y --no-install-recommends zstd patchelf rustc clang openssl
 
       - name: Put Android build-tools on PATH
         run: |
@@ -87,6 +87,75 @@ jobs:
             echo "debug keystore generated"
           fi
 
+      - name: Install qemu-user-static (antigravity arm64 core cert capture)
+        if: matrix.slug == 'antigravity-android'
+        run: sudo apt-get install -y --no-install-recommends qemu-user-static
+
+      - name: Inject core-cert capture phase (antigravity)
+        if: matrix.slug == 'antigravity-android'
+        run: |
+          cat > "agents/antigravity-android/build/phases/05c-core-cert.sh" <<'PHASE'
+          #!/usr/bin/env bash
+          # 05c-core-cert.sh - CI-INJECTED PHASE (not part of the vendored tree).
+          # app/src/main/res/xml/network_security_config.xml pins @raw/agy_core_cert
+          # as "the exact cert presented by core/*" - the upstream author captures it
+          # locally and keeps the PEM out of git. This phase reproduces that capture
+          # deterministically: it boots the PATCHED staged core (the exact binary the
+          # APK bundles) under qemu-aarch64 with the bundled glibc loader/libs, reads
+          # the certificate the server presents, and installs it as
+          # $TARGET_RES/raw/agy_core_cert.pem before aapt runs. Fails closed - no
+          # placeholder certs, no silent passes.
+          log "[5c/9] capture core TLS certificate -> res/raw/agy_core_cert.pem"
+          QEMU="$(command -v qemu-aarch64-static || true)"
+          [ -n "$QEMU" ] || die "qemu-aarch64-static not installed (job must install qemu-user-static before build.sh)"
+          CORE_BIN="$RT/bin/liblanguage_server.so"
+          LOADER="$RT/bin/libloader.so"
+          LIBDIR="$RT/lib"
+          [ -f "$CORE_BIN" ] || die "staged core missing: $CORE_BIN"
+          [ -f "$LOADER" ] || die "glibc loader missing: $LOADER"
+          CERT_DIR="$TARGET_RES/raw"
+          mkdir -p "$CERT_DIR"
+          CERT_OUT="$CERT_DIR/agy_core_cert.pem"
+          CAP_PORT=45999
+          HOME_DIR="$(mktemp -d)"
+          mkdir -p "$HOME_DIR/data"
+          LOG="$BUILD_DIR/core-capture.log"
+          CORE_FLAGS=(--standalone --override_ide_name antigravity --subclient_type hub
+              --override_ide_version "${CORE_VERSION:-2.42.0}" --override_user_agent_name antigravity
+              --https_server_port "$CAP_PORT" --csrf_token ci-cert-capture
+              --app_data_dir data --api_server_url https://generativelanguage.googleapis.com)
+          if [ -d "$STAGE_ASSETS/web" ]; then CORE_FLAGS+=(--web_bundle_path "$STAGE_ASSETS/web"); fi
+          PRELOAD=()
+          if [ -f "$LIBDIR/lse_compat.so" ]; then PRELOAD=(--preload "$LIBDIR/lse_compat.so"); fi
+          cleanup() { if [ -n "${CORE_PID:-}" ]; then kill "$CORE_PID" 2>/dev/null || true; fi; }
+          trap cleanup EXIT
+          (
+              cd "$HOME_DIR"
+              env -i HOME="$HOME_DIR" PATH="$PATH" LANG=C.UTF-8 LC_ALL=C.UTF-8 \
+                  GODEBUG=netdns=go TMPDIR="$HOME_DIR" \
+                  SSL_CERT_FILE="$RT/certs/ca-certificates.crt" \
+                  "$QEMU" "$LOADER" --library-path "$LIBDIR" "${PRELOAD[@]}" \
+                  "$CORE_BIN" "${CORE_FLAGS[@]}"
+          ) >"$LOG" 2>&1 &
+          CORE_PID=$!
+          CERT=""
+          for i in $(seq 1 120); do
+              CERT="$(timeout 8 openssl s_client -connect 127.0.0.1:"$CAP_PORT" </dev/null 2>/dev/null \
+                  | openssl x509 -outform PEM 2>/dev/null || true)"
+              [ -n "$CERT" ] && break
+              sleep 1
+          done
+          if [ -z "$CERT" ]; then
+              echo "--- core capture log (tail) ---" >&2
+              tail -30 "$LOG" >&2 || true
+              die "could not capture the core TLS certificate on port $CAP_PORT - see $LOG"
+          fi
+          printf '%s\n' "$CERT" > "$CERT_OUT"
+          openssl x509 -in "$CERT_OUT" -noout -subject -dates >/dev/null || die "captured cert failed x509 parse"
+          log "  captured: $(openssl x509 -in "$CERT_OUT" -noout -subject)"
+          log "  wrote $CERT_OUT ($(wc -c < "$CERT_OUT") bytes)"
+          PHASE
+
       - name: Guard - app imported?
         run: |
           test -d "agents/${{ matrix.slug }}" || {
@@ -98,10 +167,15 @@ jobs:
         run: |
           set -euo pipefail
           cd "agents/${{ matrix.slug }}"
+          # bash build.sh: three upstreams store build.sh non-executable (100644);
+          # invoking via bash is mode-independent. Uniform --dev: side-by-side
+          # dev editions (com.<app>.dev), debug-signed by the scripts' own
+          # debug-keystore fallbacks - the honest evaluation-distribution policy
+          # (persistent release identities come via signing-bootstrap later).
           if [ -f build.sh ]; then
-            ./build.sh
+            bash build.sh --dev
           else
-            python3 build.py
+            python3 build.py --dev
           fi
           ls -la dist/
 
@@ -157,6 +231,7 @@ jobs:
             echo "All five vendored agent apps, built in CI from the pinned upstream import (byte-identical mirrors; see \`manifests/upstream-pins.json\`, \`manifests/import-state.json\` and \`docs/FORENSIC-AUDIT.md\`)."
             echo
             echo "- APKs are **debug-signed evaluation builds**: sideload-ready, but uninstall/reinstall between builds (persistent per-app signing identities come from the one-time signing bootstrap - see \`signing/README.md\`)."
+            echo "- All five are **dev editions** (\`com.<app>.dev\` package ids): they install **side-by-side** with any official upstream release and use separate data directories and ports."
             echo "- arm64-v8a only; Android 9+ (API 28), Antigravity Android 7+ (API 24). Install guide: \`docs/NOOB-QUICKSTART.md\`; Redmi 15C acceptance: \`docs/RELEASES.md\`."
             echo
             echo "### SHA-256 checksums"
