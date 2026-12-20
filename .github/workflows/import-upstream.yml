@@ -59,7 +59,7 @@ jobs:
             fi
             rm -rf "agents/$slug"
             mkdir -p "agents/$slug"
-            git -C "/tmp/mirror-$slug" archive HEAD | tar -x -C "agents/$slug"
+            git -C "/tmp/mirror-$slug" archive "$PIN" | tar -x -C "agents/$slug"
             printf '%s\n' "$PIN" > "agents/$slug/.upstream-verified"
             git add "agents/$slug"
             git commit -q -m "androidagents: import $slug @ ${PIN:0:12} (byte-identical upstream mirror)"
