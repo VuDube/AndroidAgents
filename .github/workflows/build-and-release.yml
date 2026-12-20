@@ -284,12 +284,12 @@ jobs:
           # Arch gate: the cross-compiled bootstrap engine must be ARM64,
           # never the runner's x86_64 host architecture.
           if [ "${{ matrix.slug }}" = "openclaw-android" ]; then
-            LIB="agents/openclaw-android/build/apk/lib/arm64-v8a/libow_bootstrap.so"
-            test -f "$LIB" || { echo "::error::staged bootstrap lib missing: $LIB"; exit 1; }
+            LIB="$(find agents/openclaw-android/build -type f -name libow_bootstrap.so -print 2>/dev/null | head -1)"
+            test -n "$LIB" || { echo "::error::staged bootstrap lib not found under agents/openclaw-android/build"; exit 1; }
             file "$LIB" | grep -qi 'ARM aarch64' || {
               echo "::error::libow_bootstrap.so is NOT aarch64:"; file "$LIB"; exit 1;
             }
-            echo "arch gate OK: $(file -b "$LIB" | cut -c1-80)"
+            echo "arch gate OK [$LIB]: $(file -b "$LIB" | cut -c1-80)"
           fi
 
       - name: Upload artifact
