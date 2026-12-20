@@ -1,0 +1,61 @@
+name: unified-validation
+
+# Validates the unified tree integrity, manifests and secret hygiene on every push/PR.
+# Posture: VAULT-strict (scan everything; fail closed; explicit hashed allowlist only).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "agents/**"
+      - "manifests/**"
+      - "tools/**"
+      - ".github/workflows/unified-validation.yml"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unified-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: "Tree integrity, manifests and secret scan"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out pinned tree
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Verify manifests + vendored tree integrity
+        run: bash tools/verify-tree.sh
+
+      - name: "Secret scan (strict: include everything, no exemptions)"
+        run: python3 tools/secret-scan.py
+
+      - name: Validate application manifests against upstream pins
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          apps = json.load(open("manifests/apps.json"))["apps"]
+          pins = json.load(open("manifests/upstream-pins.json"))["pins"]
+          ok = True
+          for a in apps:
+              slug = a["slug"]
+              if slug not in pins:
+                  print(f"FAIL: {slug} missing from upstream-pins.json"); ok = False; continue
+              if a["pinned_commit"] != pins[slug]["pinned_commit"]:
+                  print(f"FAIL: {slug} pinned_commit mismatch vs upstream-pins.json"); ok = False
+              for req in ("android_package_id", "version_name", "min_sdk", "target_sdk",
+                          "abi_list", "build_entrypoint", "distribution_policy", "test_plan"):
+                  if not a.get(req):
+                      print(f"FAIL: {slug} missing manifest field {req}"); ok = False
+              print(f"OK: {slug} {a['android_package_id']} v{a['version_name']} minSdk={a['min_sdk']}")
+          sys.exit(0 if ok else 1)
+          PY
