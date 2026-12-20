@@ -271,6 +271,22 @@ jobs:
           ls -la dist/
 
       - name: Collect APK artifacts
+        env:
+          AA_OPENCLAW_KEYSTORE_B64: ${{ secrets.AA_OPENCLAW_KEYSTORE_B64 }}
+          AA_OPENCLAW_KEYSTORE_PASS: ${{ secrets.AA_OPENCLAW_KEYSTORE_PASS }}
+          AA_OPENCLAW_KEY_ALIAS: ${{ secrets.AA_OPENCLAW_KEY_ALIAS }}
+          AA_KILO_KEYSTORE_B64: ${{ secrets.AA_KILO_KEYSTORE_B64 }}
+          AA_KILO_KEYSTORE_PASS: ${{ secrets.AA_KILO_KEYSTORE_PASS }}
+          AA_KILO_KEY_ALIAS: ${{ secrets.AA_KILO_KEY_ALIAS }}
+          AA_OPENCODE_KEYSTORE_B64: ${{ secrets.AA_OPENCODE_KEYSTORE_B64 }}
+          AA_OPENCODE_KEYSTORE_PASS: ${{ secrets.AA_OPENCODE_KEYSTORE_PASS }}
+          AA_OPENCODE_KEY_ALIAS: ${{ secrets.AA_OPENCODE_KEY_ALIAS }}
+          AA_ZCODE_KEYSTORE_B64: ${{ secrets.AA_ZCODE_KEYSTORE_B64 }}
+          AA_ZCODE_KEYSTORE_PASS: ${{ secrets.AA_ZCODE_KEYSTORE_PASS }}
+          AA_ZCODE_KEY_ALIAS: ${{ secrets.AA_ZCODE_KEY_ALIAS }}
+          AA_ANTIGRAVITY_KEYSTORE_B64: ${{ secrets.AA_ANTIGRAVITY_KEYSTORE_B64 }}
+          AA_ANTIGRAVITY_KEYSTORE_PASS: ${{ secrets.AA_ANTIGRAVITY_KEYSTORE_PASS }}
+          AA_ANTIGRAVITY_KEY_ALIAS: ${{ secrets.AA_ANTIGRAVITY_KEY_ALIAS }}
         run: |
           set -euo pipefail
           mkdir -p "dist/${{ matrix.slug }}"
@@ -293,6 +309,40 @@ jobs:
             }
             echo "arch gate OK [$APK]: $(file -b /tmp/owlib.so | cut -c1-80)"
           fi
+          # Persistent-identity signing (ProductBrief section 15.5; signing/README.md
+          # policy): when the one-time bootstrap secrets exist, every shipped APK is
+          # re-signed with the stable per-app identity (apksigner replaces the build
+          # scripts' debug-keystore signature; zipalign alignment is preserved) and
+          # the certificate is verified + recorded. Otherwise: honest evaluation
+          # mode (ephemeral debug signature), stated plainly in the release notes.
+          PREFIX="$(printf '%s' '${{ matrix.slug }}' | sed 's/-android$//' | tr '[:lower:]' '[:upper:]')"
+          B64_VAR="AA_${PREFIX}_KEYSTORE_B64"
+          PASS_VAR="AA_${PREFIX}_KEYSTORE_PASS"
+          ALIAS_VAR="AA_${PREFIX}_KEY_ALIAS"
+          KS_B64="${!B64_VAR:-}"
+          KS_PASS="${!PASS_VAR:-}"
+          KS_ALIAS="${!ALIAS_VAR:-}"
+          if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ] && [ -n "$KS_ALIAS" ]; then
+            printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/identity.keystore"
+            for APK in "dist/${{ matrix.slug }}/"*.apk; do
+              apksigner sign --ks "$RUNNER_TEMP/identity.keystore" \
+                --ks-key-alias "$KS_ALIAS" \
+                --ks-pass "pass:$KS_PASS" --key-pass "pass:$KS_PASS" \
+                --out "$APK.resigned" "$APK"
+              mv "$APK.resigned" "$APK"
+            done
+            rm -f "$RUNNER_TEMP/identity.keystore"
+            echo "persistent" > "dist/${{ matrix.slug }}/SIGNING-${{ matrix.slug }}.txt"
+            for APK in "dist/${{ matrix.slug }}/"*.apk; do
+              apksigner verify --print-certs "$APK" > "dist/${{ matrix.slug }}/CERTS-${{ matrix.slug }}.txt"
+              grep "SHA-256 fingerprint" "dist/${{ matrix.slug }}/CERTS-${{ matrix.slug }}.txt" \
+                | sed "s|^|$(basename "$APK")  |"
+            done
+            echo "signing mode: persistent identity [$KS_ALIAS]"
+          else
+            echo "evaluation" > "dist/${{ matrix.slug }}/SIGNING-${{ matrix.slug }}.txt"
+            echo "signing mode: evaluation (bootstrap secrets absent) - debug-signed per signing/README.md"
+          fi
 
       - name: Upload artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -306,6 +356,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    environment: release
     permissions:
       contents: write
     steps:
@@ -328,15 +379,40 @@ jobs:
           set -euo pipefail
           cd dist
           sha256sum *.apk > SHA256SUMS.txt
+          PERSISTENT=0
+          EVALUATION=0
+          for f in SIGNING-*.txt; do
+            [ -f "$f" ] || continue
+            if grep -q '^persistent$' "$f"; then
+              PERSISTENT=$((PERSISTENT+1))
+            else
+              EVALUATION=$((EVALUATION+1))
+            fi
+          done
           {
             echo "## AndroidAgents unified build"
             echo
             echo "All five vendored agent apps, built in CI from the pinned upstream import (byte-identical mirrors; see \`manifests/upstream-pins.json\`, \`manifests/import-state.json\` and \`docs/FORENSIC-AUDIT.md\`)."
             echo
-            echo "- APKs are **debug-signed evaluation builds**: sideload-ready, but uninstall/reinstall between builds (persistent per-app signing identities come from the one-time signing bootstrap - see \`signing/README.md\`)."
+            if [ "${PERSISTENT:-0}" -gt 0 ] && [ "${EVALUATION:-0}" -eq 0 ]; then
+              echo "- APKs are **signed with the persistent AndroidAgents per-app release identities** (RSA-4096, 30-year validity, provisioned once by \`signing-bootstrap.yml\` per \`signing/README.md\`). In-place updates install cleanly over this and all future builds."
+              echo "- One-time upgrade note: earlier evaluation releases (unified-1 to unified-8) were debug-signed per run - if an older app was installed from those, uninstall it once before installing this release."
+            else
+              echo "- APKs are **debug-signed evaluation builds**: sideload-ready, but uninstall/reinstall between builds (persistent per-app signing identities come from the one-time signing bootstrap - see \`signing/README.md\`)."
+            fi
             echo "- All five are **dev editions** (\`com.<app>.dev\` package ids): they install **side-by-side** with any official upstream release and use separate data directories and ports."
             echo "- arm64-v8a only; Android 9+ (API 28), Antigravity Android 7+ (API 24). Install guide: \`docs/NOOB-QUICKSTART.md\`; Redmi 15C acceptance: \`docs/RELEASES.md\`."
             echo
+            if ls CERTS-*.txt >/dev/null 2>&1; then
+              echo "### Signing certificate fingerprints (apksigner verify --print-certs)"
+              echo
+              for f in CERTS-*.txt; do
+                SLUG="${f#CERTS-}"; SLUG="${SLUG%.txt}"
+                FP="$(grep -m1 'SHA-256 fingerprint' "$f" | sed 's/.*fingerprint: *//')"
+                [ -n "$FP" ] && echo "- $SLUG: \`$FP\`"
+              done
+              echo
+            fi
             echo "### SHA-256 checksums"
             echo "```"
             cat SHA256SUMS.txt
