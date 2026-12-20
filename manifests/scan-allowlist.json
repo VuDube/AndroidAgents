@@ -1,0 +1,15 @@
+{
+  "schema": "androidagents.scan-allowlist/1",
+  "policy": "VAULT-strict: scan everything, no directory exemptions. Entries are exact-path + exact-file-hash; any hash change voids the entry and fails CI.",
+  "entries": [
+    {
+      "path": "agents/antigravity-android/web/main.js",
+      "upstream_repo": "Yhoanes/antigravity-android",
+      "upstream_commit": "138764e0d968ab8ca10181bb1ffd2dc82055807f",
+      "matched_pattern": "AIzaSy (Google API key)",
+      "justification": "Google's public-by-design web feedback endpoint key (feedback-pa.googleapis.com web:submit). Ships in Google web products and Chromium builds; an identifier, not a secret; server-side restricted by Google. Pristine upstream Antigravity web bundle content.",
+      "file_sha256": "76346c3a9a8e92521f3738a1077832e60670cd825267996ab03dfa8ea2bd451a",
+      "action_on_hash_change": "FAIL CI - re-review required"
+    }
+  ]
+}

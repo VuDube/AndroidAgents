@@ -1,0 +1,55 @@
+{
+  "pins": {
+    "antigravity-android": {
+      "default_branch": "main",
+      "pinned_commit": "138764e0d968ab8ca10181bb1ffd2dc82055807f",
+      "raw_base": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f",
+      "release_pin": {
+        "published": "2026-12-18T23:07:01Z",
+        "tag": "v2.42.0"
+      },
+      "upstream": "https://github.com/Yhoanes/antigravity-android"
+    },
+    "kilo-android": {
+      "default_branch": "main",
+      "pinned_commit": "6c7843cd854490b6e09846a42210ad5b1f3eb467",
+      "raw_base": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467",
+      "release_pin": {
+        "published": "2026-12-06T12:11:22Z",
+        "tag": "v1.0.0-r2"
+      },
+      "upstream": "https://github.com/Yhoanes/kilo-android"
+    },
+    "openclaw-android": {
+      "default_branch": "main",
+      "pinned_commit": "f38ada5d20af8ba2f20839171ed98ef5f1a17e12",
+      "raw_base": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12",
+      "release_pin": {
+        "published": "2026-12-03T04:09:03Z",
+        "tag": "v2026.12.1-r1"
+      },
+      "upstream": "https://github.com/Yhoanes/openclaw-android"
+    },
+    "opencode-android": {
+      "default_branch": "main",
+      "pinned_commit": "6a444793ca53c2a8a80866e608360b7d56cbd707",
+      "raw_base": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707",
+      "release_pin": {
+        "published": "2026-12-18T14:01:27Z",
+        "tag": "v2.6.4-r1"
+      },
+      "upstream": "https://github.com/Yhoanes/opencode-android"
+    },
+    "zcode-android": {
+      "default_branch": "main",
+      "pinned_commit": "055e6f2498827617aea1030f6b5d5af876d6692d",
+      "raw_base": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d",
+      "release_pin": {
+        "published": "2026-12-09T02:02:04Z",
+        "tag": "v4.2.0-r1"
+      },
+      "upstream": "https://github.com/Yhoanes/zcode-android"
+    }
+  },
+  "schema": "androidagents.upstream-pins/1"
+}
