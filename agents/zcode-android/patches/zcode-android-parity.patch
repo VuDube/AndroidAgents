@@ -1,0 +1,362 @@
+diff --git a/packages/server/src/http.ts b/packages/server/src/http.ts
+index 3b255a92..3a6d6aaa 100644
+--- a/packages/server/src/http.ts
++++ b/packages/server/src/http.ts
+@@ -1,10 +1,10 @@
+ /* eslint-disable max-lines -- HTTP、WebSocket 与静态资源路由集中注册，保持同一鉴权顺序。 */
+ import { randomUUID } from "node:crypto";
+-import { readFile, stat } from "node:fs/promises";
+-import { hostname } from "node:os";
++import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
++import { hostname, tmpdir } from "node:os";
+ import { resolveServerOsUser } from "@zcode/shared/node";
+ import * as nodePath from "node:path";
+-import { basename, extname, resolve } from "node:path";
++import { basename, extname, join, resolve } from "node:path";
+ import { Hono, type Context } from "hono";
+ import { serve } from "@hono/node-server";
+ import { createNodeWebSocket } from "@hono/node-ws";
+@@ -25,6 +25,7 @@ import {
+   IZCodeAgentService,
+   createZCodeAgentConnectionScope,
+   IBotsService,
++  IMcpSyncService,
+   IProviderProvisioningTargetService,
+ } from "@zcode/services";
+ import {
+@@ -366,6 +367,73 @@ export function createHttpServer(
+   app.get("/api/server-info", (c) => c.json(createServerInfo(options)));
+   app.post("/api/rpc-host-capability", (c) => c.json(hostCapabilities.issue()));
+ 
++  // Android local host parity endpoints (protected by zcode_lite_token auth middleware)
++  app.get("/api/android/health", (c) =>
++    c.json({ ok: true, version: ZCODE_VERSION, android: true }),
++  );
++  app.post("/api/android/temp-attachment", async (c) => {
++    try {
++      const body = (await c.req.json()) as { text?: unknown; filename?: unknown };
++      const text = typeof body?.text === "string" ? body.text : "";
++      const rawName = typeof body?.filename === "string" && body.filename.trim()
++        ? basename(body.filename.trim())
++        : `pasted-${randomUUID().slice(0, 8)}.txt`;
++      const safeName = rawName.replace(/[^A-Za-z0-9._-]/g, "_") || "attachment.txt";
++      const home = process.env["ZCODE_DATA_BASE_DIR"]?.trim() || process.env["HOME"]?.trim();
++      const attachDir = home
++        ? join(home, ".zcode", "tmp-attachments")
++        : join(tmpdir(), "zcode-attachments");
++      await mkdir(attachDir, { recursive: true });
++      const uniqueName = `${Date.now()}-${randomUUID().slice(0, 6)}-${safeName}`;
++      const localPath = join(attachDir, uniqueName);
++      const buf = Buffer.from(text, "utf8");
++      await writeFile(localPath, buf, { mode: 0o600 });
++      return c.json({
++        filename: safeName,
++        localPath,
++        mimeType: "text/plain" as const,
++        sizeBytes: buf.byteLength,
++      });
++    } catch (error) {
++      return c.json(
++        { error: error instanceof Error ? error.message : "Failed to create temp attachment" },
++        500,
++      );
++    }
++  });
++  app.post("/api/android/mcp/load", async (c) => {
++    const mcpSync = services.getOptional(IMcpSyncService);
++    if (!mcpSync) {
++      return c.json({ servers: [] });
++    }
++    try {
++      const body = await c.req.json().catch(() => ({}));
++      const result = await mcpSync.loadMcpFromUserDirectory(body as never);
++      return c.json(result);
++    } catch (error) {
++      return c.json(
++        { servers: [], error: error instanceof Error ? error.message : String(error) },
++        500,
++      );
++    }
++  });
++  app.post("/api/android/mcp/save", async (c) => {
++    const mcpSync = services.getOptional(IMcpSyncService);
++    if (!mcpSync) {
++      return c.json({ success: false, error: "MCP sync service unavailable" }, 503);
++    }
++    try {
++      const body = await c.req.json();
++      await mcpSync.saveMcpToUserDirectory(body as never);
++      return c.json({ success: true });
++    } catch (error) {
++      return c.json(
++        { success: false, error: error instanceof Error ? error.message : String(error) },
++        500,
++      );
++    }
++  });
++
+   // 普通 `/ws` 永远是 terminal-client；浏览器/任意客户端设置旧 mode header
+   // 都不能再把自己提升为 trusted host。
+   app.get(
+@@ -474,6 +542,13 @@ export function createHttpServer(
+     const listenPort = typeof address === "object" && address ? address.port : port;
+     const listenHost = options.host?.trim() || "localhost";
+     log(`http://${listenHost}:${listenPort}`);
++    if (process.env["ZCODE_ANDROID_LAUNCH_SIGNAL"] === "1") {
++      const displayHost = listenHost === "0.0.0.0" || listenHost === "::" ? "127.0.0.1" : listenHost;
++      const launchUrl = authToken
++        ? `http://${displayHost}:${listenPort}/?token=${encodeURIComponent(authToken)}`
++        : `http://${displayHost}:${listenPort}/`;
++      console.log(`zcode web: ${launchUrl}`);
++    }
+   });
+ 
+   injectWebSocket(server);
+diff --git a/packages/web/src/main.tsx b/packages/web/src/main.tsx
+index 5d528917..1f46511a 100644
+--- a/packages/web/src/main.tsx
++++ b/packages/web/src/main.tsx
+@@ -1866,8 +1866,12 @@ async function bootstrapWebApp() {
+ 
+   try {
+     const services = await connectViaWebSocket(bootstrap.wsUrl, {
+-      onClose: () => {},
++      onClose: () => {
++        (globalThis as unknown as { __ZC_WS_CLOSED__?: boolean }).__ZC_WS_CLOSED__ = true;
++        window.dispatchEvent(new Event("zc:ws-closed"));
++      },
+     });
++    (globalThis as unknown as { __ZC_WS_CLOSED__?: boolean }).__ZC_WS_CLOSED__ = false;
+     const platform = createWebPlatform();
+     document.title = "ZCode - Web + Server";
+ 
+diff --git a/packages/web/src/platform/index.ts b/packages/web/src/platform/index.ts
+index 03f8345c..c3b2fa4a 100644
+--- a/packages/web/src/platform/index.ts
++++ b/packages/web/src/platform/index.ts
+@@ -17,25 +17,59 @@ async function resolveFeedbackUrl(): Promise<string | undefined> {
+   return (await resolveWebHelpConfig()).feedback_url;
+ }
+ 
++interface AndroidWebPlatformBridge {
++  pickDirectory?: () => Promise<string | null>;
++  openExternal?: (url: string) => void;
++  onUiReady?: () => void;
++  postNotification?: (title: string, body: string) => void;
++  getUpdateState?: () => Promise<Awaited<ReturnType<IPlatformService["getUpdateState"]>>>;
++  checkUpdates?: (manual?: boolean) => Promise<void>;
++  downloadUpdate?: () => Promise<void>;
++  applyUpdate?: () => Promise<void>;
++  onUpdateStateChanged?: IPlatformService["onUpdateStateChanged"];
++}
++
++function getAndroidBridge(): AndroidWebPlatformBridge | undefined {
++  const g = globalThis as unknown as { __ZC_ANDROID_PLATFORM__?: AndroidWebPlatformBridge };
++  return g.__ZC_ANDROID_PLATFORM__;
++}
++
+ export function createWebPlatform(options?: {
+   externalWebRemoteControlProxy?: WebRemoteControlPlatformProxy;
+ }): IPlatformService {
+   const platformProxy = options?.externalWebRemoteControlProxy;
++  const hasAndroidHost = Boolean(getAndroidBridge());
+ 
+   return {
+-    canSelectFilePath: false,
+-    canOpenLocalFiles: false,
++    canSelectFilePath: hasAndroidHost,
++    canOpenLocalFiles: hasAndroidHost,
+     saveFile: saveBrowserFile,
+-    // Web 端无法打开系统目录选择框
+-    selectDirectory: () => Promise.resolve(null),
++    // Android WebView exposes SAF directory picker via __ZC_ANDROID_PLATFORM__; plain web falls back to DirectoryBrowser.
++    selectDirectory: () => {
++      const bridge = getAndroidBridge();
++      if (bridge?.pickDirectory) {
++        return bridge.pickDirectory();
++      }
++      return Promise.resolve(null);
++    },
+     // Web 端无法打开系统文件选择框
+     selectFile: () => Promise.resolve(null),
+     selectFiles: () => Promise.resolve([]),
+     getPathForFile: () => null,
+-    createTempTextAttachment: (payload) =>
+-      platformProxy
+-        ? platformProxy.requestPlatformMethod("createTempTextAttachment", payload)
+-        : Promise.reject(new Error("Temporary text attachments require a desktop host")),
++    createTempTextAttachment: (payload) => {
++      if (platformProxy) {
++        return platformProxy.requestPlatformMethod("createTempTextAttachment", payload);
++      }
++      return fetch("/api/android/temp-attachment", {
++        method: "POST",
++        headers: { "Content-Type": "application/json" },
++        body: JSON.stringify(payload),
++      }).then(async (res) => {
++        if (!res.ok) {
++          throw new Error(`Temp attachment HTTP ${res.status}`);
++        }
++        return res.json();
++      });
++    },
+     onRemoteConnectionLog: () => () => {},
+     onRemoteSessionClosed: () => () => {},
+     // Web 端无多窗口管理
+@@ -92,17 +126,33 @@ export function createWebPlatform(options?: {
+       platformProxy
+         ? platformProxy.requestPlatformMethod("listSSHConfigAliases")
+         : Promise.resolve([]),
+-    loadMcpFromUserDirectory: (payload) =>
+-      platformProxy
+-        ? platformProxy.requestPlatformMethod("loadMcpFromUserDirectory", payload)
+-        : Promise.resolve({ servers: [] }),
+-    saveMcpToUserDirectory: (payload) =>
+-      platformProxy
+-        ? platformProxy.requestPlatformMethod("saveMcpToUserDirectory", payload)
+-        : Promise.resolve({
+-            success: false,
+-            error: "MCP native directory management requires a desktop attachment",
+-          }),
++    loadMcpFromUserDirectory: (payload) => {
++      if (platformProxy) {
++        return platformProxy.requestPlatformMethod("loadMcpFromUserDirectory", payload);
++      }
++      return fetch("/api/android/mcp/load", {
++        method: "POST",
++        headers: { "Content-Type": "application/json" },
++        body: JSON.stringify(payload ?? {}),
++      })
++        .then((res) => (res.ok ? res.json() : { servers: [] }))
++        .catch(() => ({ servers: [] }));
++    },
++    saveMcpToUserDirectory: (payload) => {
++      if (platformProxy) {
++        return platformProxy.requestPlatformMethod("saveMcpToUserDirectory", payload);
++      }
++      return fetch("/api/android/mcp/save", {
++        method: "POST",
++        headers: { "Content-Type": "application/json" },
++        body: JSON.stringify(payload),
++      })
++        .then((res) => res.json())
++        .catch((err) => ({
++          success: false,
++          error: err instanceof Error ? err.message : String(err),
++        }));
++    },
+     migrateLegacyCommonMcp: (payload) =>
+       platformProxy
+         ? platformProxy.requestPlatformMethod("migrateLegacyCommonMcp", payload)
+@@ -113,6 +163,11 @@ export function createWebPlatform(options?: {
+             skippedCount: 0,
+           }),
+     openExternal: (url) => {
++      const bridge = getAndroidBridge();
++      if (bridge?.openExternal) {
++        bridge.openExternal(url);
++        return;
++      }
+       window.open(url, "_blank", "noopener,noreferrer");
+     },
+     openFeedback: async () => {
+@@ -120,6 +175,11 @@ export function createWebPlatform(options?: {
+       if (!feedbackUrl) {
+         return;
+       }
++      const bridge = getAndroidBridge();
++      if (bridge?.openExternal) {
++        bridge.openExternal(feedbackUrl);
++        return;
++      }
+       window.open(feedbackUrl, "_blank", "noopener,noreferrer");
+     },
+     openCommunity: async () => {
+@@ -131,6 +191,11 @@ export function createWebPlatform(options?: {
+       if (!communityUrl) {
+         return;
+       }
++      const bridge = getAndroidBridge();
++      if (bridge?.openExternal) {
++        bridge.openExternal(communityUrl);
++        return;
++      }
+       window.open(communityUrl, "_blank", "noopener,noreferrer");
+     },
+     canOpenCommunity: async (locale) => {
+@@ -144,7 +209,13 @@ export function createWebPlatform(options?: {
+     onOAuthCallback: () => () => {},
+     onPaymentCallback: () => () => {},
+     onShareImport: () => () => {},
+-    notifyRendererReady: () => {},
++    notifyRendererReady: () => {
++      try {
++        getAndroidBridge()?.onUiReady?.();
++      } catch {
++        // Ignore bridge errors during bootstrap
++      }
++    },
+     reportTelemetryEvent: async (event) => {
+       // 手机只开放 session_create 和插件发现事件；管理结果仍由 Desktop Host 唯一上报。
+       const parsed = sessionCreateTelemetrySchema
+@@ -158,6 +229,16 @@ export function createWebPlatform(options?: {
+         return;
+       }
+ 
++      const bridge = getAndroidBridge();
++      if (bridge?.postNotification) {
++        try {
++          bridge.postNotification(payload.title, payload.body);
++          return;
++        } catch {
++          // Fall through to web Notification API
++        }
++      }
++
+       if (
+         typeof window.Notification === "undefined" ||
+         window.Notification.permission !== "granted"
+diff --git a/packages/shared/src/protocol.ts b/packages/shared/src/protocol.ts
+--- a/packages/shared/src/protocol.ts
++++ b/packages/shared/src/protocol.ts
+@@ -82,11 +82,12 @@ export const SUPPORTED_LOCALES = [
+   "zh-CN",
+   "en-US",
+   "ja-JP",
+   "ko-KR",
+   "es-ES",
+   "pt-BR",
+   "ru-RU",
+   "id-ID",
+   "hi-IN",
+   "tr-TR",
++  "ar-SA",
+ ] as const;
+diff --git a/packages/shared/src/locale.ts b/packages/shared/src/locale.ts
+--- a/packages/shared/src/locale.ts
++++ b/packages/shared/src/locale.ts
+@@ -15,5 +15,6 @@ export const LOCALE_NATIVE_NAMES: Record<Locale, string> = {
+   "id-ID": "Bahasa Indonesia",
+   "hi-IN": "हिन्दी",
+   "tr-TR": "Türkçe",
++  "ar-SA": "العربية",
+ };
+@@ -60,4 +61,6 @@ export function resolveLocaleFromLanguageTag(tag: string | null | undefined): Lo
+     case "tr":
+       return "tr-TR";
++    case "ar":
++      return "ar-SA";
+     default:
+       return "en-US";
+   }
+diff --git a/packages/ui/src/i18n/IntlProvider.tsx b/packages/ui/src/i18n/IntlProvider.tsx
+--- a/packages/ui/src/i18n/IntlProvider.tsx
++++ b/packages/ui/src/i18n/IntlProvider.tsx
+@@ -277,6 +277,7 @@ export function ZCodeIntlProvider({
+   useEffect(() => {
+     if (typeof document === "undefined") {
+       return;
+     }
+     document.documentElement.lang = locale;
++    document.documentElement.dir = locale.startsWith("ar") ? "rtl" : "ltr";
+   }, [locale]);

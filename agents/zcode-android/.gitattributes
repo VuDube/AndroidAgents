@@ -1,0 +1,34 @@
+# Enforce Unix LF line endings for cross-platform Android/Linux builds
+* text=auto eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.rs text eol=lf
+*.c text eol=lf
+*.java text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.json text eol=lf
+*.xml text eol=lf
+*.md text eol=lf
+*.env text eol=lf
+*.patch text eol=lf
+core/tools/* text eol=lf
+env/pkg/* text eol=lf
+env/overlay/libexec/* text eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.so binary
+*.jar binary
+*.dex binary
+*.zst binary
+*.gz binary
+*.apk binary
+cacerts binary
+rg binary
+zc-box binary

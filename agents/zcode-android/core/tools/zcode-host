@@ -1,0 +1,75 @@
+#!/system/bin/sh
+case "$0" in
+  */*) RBIN="$(cd "${0%/*}" && pwd)" ;;
+  *) RBIN="$(pwd)" ;;
+esac
+RT="$(cd "$RBIN/.." && pwd)"
+FILES_DIR="$(cd "$RT/.." && pwd)"
+unset LD_LIBRARY_PATH
+unset LD_PRELOAD
+if ! /system/bin/grep -q "atomics" /proc/cpuinfo 2>/dev/null; then
+  if [ -f "$RT/lib/liblse_compat.so" ]; then
+    export LD_PRELOAD="$RT/lib/liblse_compat.so"
+  fi
+fi
+export HOME="${HOME:-$FILES_DIR}"
+export PREFIX="${PREFIX:-$FILES_DIR/usr}"
+export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+export ZCODE_DATA_BASE_DIR="${ZCODE_DATA_BASE_DIR:-$FILES_DIR}"
+export ZCODE_ENV="${ZCODE_ENV:-production}"
+export ZCODE_APP_VERSION="${ZCODE_APP_VERSION:-4.2.0}"
+export ZCODE_ANDROID_LAUNCH_SIGNAL="1"
+export NODE_COMPILE_CACHE="${NODE_COMPILE_CACHE:-$FILES_DIR/.cache/v8-compile-cache}"
+export SSL_CERT_FILE="${SSL_CERT_FILE:-$RT/certs/ca-certificates.crt}"
+export CURL_CA_BUNDLE="${CURL_CA_BUNDLE:-$RT/certs/ca-certificates.crt}"
+export NODE_EXTRA_CA_CERTS="${NODE_EXTRA_CA_CERTS:-$RT/certs/ca-certificates.crt}"
+export SHELL="${SHELL:-$RBIN/bash}"
+export BROWSER="${BROWSER:-$RBIN/xdg-open}"
+
+APP_DIR="$RT/zcode-app"
+export ZCODE_WEB_STATIC_ROOT="$APP_DIR/web"
+export ZCODE_AGENT_SERVER_COMMAND="$RT/bin/node.elf"
+export ZCODE_AGENT_SERVER_ARGS_JSON="[\"$APP_DIR/agent/zcode.cjs\",\"app-server\",\"--stdio\"]"
+
+if [ -f "$APP_DIR/android-preload.mjs" ]; then
+  case "${NODE_OPTIONS:-}" in
+    *android-preload.mjs*) ;;
+    *) export NODE_OPTIONS="--import $APP_DIR/android-preload.mjs${NODE_OPTIONS:+ $NODE_OPTIONS}" ;;
+  esac
+fi
+
+# Parse --host / --port / --workspace / --token flags if passed by CoreLauncher
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --host)
+      export ZCODE_SERVER_HOST="$2"
+      shift 2
+      ;;
+    --port)
+      export PORT="$2"
+      shift 2
+      ;;
+    --workspace)
+      export ZCODE_SERVER_WORKSPACE="$2"
+      shift 2
+      ;;
+    --token)
+      export ZCODE_SERVER_AUTH_TOKEN="$2"
+      shift 2
+      ;;
+    --no-open)
+      shift
+      ;;
+    *)
+      shift
+      ;;
+  esac
+done
+
+export ZCODE_SERVER_HOST="${ZCODE_SERVER_HOST:-127.0.0.1}"
+export PORT="${PORT:-45207}"
+export ZCODE_SERVER_WORKSPACE="${ZCODE_SERVER_WORKSPACE:-$FILES_DIR/workspace}"
+
+/system/bin/mkdir -p "$TMPDIR" "$FILES_DIR/.zcode" "$FILES_DIR/.zcode/cli" "$FILES_DIR/.zcode/skills" "$FILES_DIR/.zcode/rules" "$NODE_COMPILE_CACHE" 2>/dev/null || true
+cd "$APP_DIR" || exit 1
+exec "$RT/bin/node.elf" "$APP_DIR/server/entry-http.js"
