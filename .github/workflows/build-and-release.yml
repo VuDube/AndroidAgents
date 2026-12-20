@@ -281,15 +281,17 @@ jobs:
             exit 1
           }
           ls -la "dist/${{ matrix.slug }}"
-          # Arch gate: the cross-compiled bootstrap engine must be ARM64,
-          # never the runner's x86_64 host architecture.
+          # Arch gate: verify INSIDE the shipped APK that the cross-compiled
+          # bootstrap engine is ARM64, never the runner's x86_64 host arch.
           if [ "${{ matrix.slug }}" = "openclaw-android" ]; then
-            LIB="$(find agents/openclaw-android/build -type f -name libow_bootstrap.so -print 2>/dev/null | head -1)"
-            test -n "$LIB" || { echo "::error::staged bootstrap lib not found under agents/openclaw-android/build"; exit 1; }
-            file "$LIB" | grep -qi 'ARM aarch64' || {
-              echo "::error::libow_bootstrap.so is NOT aarch64:"; file "$LIB"; exit 1;
+            APK="$(ls "dist/${{ matrix.slug }}/"*.apk | head -1)"
+            test -n "$APK" || { echo "::error::no collected APK to inspect"; exit 1; }
+            unzip -p "$APK" "lib/arm64-v8a/libow_bootstrap.so" > /tmp/owlib.so
+            test -s /tmp/owlib.so || { echo "::error::lib/arm64-v8a/libow_bootstrap.so missing from $APK"; exit 1; }
+            file /tmp/owlib.so | grep -qi 'ARM aarch64' || {
+              echo "::error::libow_bootstrap.so in APK is NOT aarch64:"; file /tmp/owlib.so; exit 1;
             }
-            echo "arch gate OK [$LIB]: $(file -b "$LIB" | cut -c1-80)"
+            echo "arch gate OK [$APK]: $(file -b /tmp/owlib.so | cut -c1-80)"
           fi
 
       - name: Upload artifact
