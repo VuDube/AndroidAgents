@@ -1,0 +1,32 @@
+#!/system/bin/sh
+case "$0" in */*) RBIN="$(cd "${0%/*}" && pwd)" ;; *) RBIN="$(pwd)" ;; esac
+RT="$(cd "$RBIN/.." && pwd)"
+FILES_DIR="$(cd "$RT/.." && pwd)"
+unset LD_LIBRARY_PATH
+unset LD_PRELOAD
+LSE_PRELOAD=""
+if [ -r /proc/cpuinfo ]; then
+  case "$(cat /proc/cpuinfo 2>/dev/null)" in
+    *atomics*) ;;
+    *)
+      if [ -f "$RT/lib/liblse_compat.so" ]; then
+        LSE_PRELOAD="$RT/lib/liblse_compat.so"
+      fi
+      ;;
+  esac
+fi
+export HOME="${HOME:-$FILES_DIR}"
+export PREFIX="${PREFIX:-$FILES_DIR/usr}"
+export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+export SSL_CERT_FILE="${SSL_CERT_FILE:-$RT/certs/ca-certificates.crt}"
+export NODE_EXTRA_CA_CERTS="${NODE_EXTRA_CA_CERTS:-$RT/certs/ca-certificates.crt}"
+if [ -f "$RT/openclaw-app/android-preload.mjs" ]; then
+  case "${NODE_OPTIONS:-}" in
+    *android-preload.mjs*) ;;
+    *) export NODE_OPTIONS="--import $RT/openclaw-app/android-preload.mjs${NODE_OPTIONS:+ $NODE_OPTIONS}" ;;
+  esac
+fi
+if [ -n "$LSE_PRELOAD" ]; then
+  export LD_PRELOAD="$LSE_PRELOAD"
+fi
+exec "$RT/bin/node.elf" "$@"

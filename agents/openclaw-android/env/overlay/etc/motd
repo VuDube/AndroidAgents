@@ -1,0 +1,6 @@
+Welcome to OpenClaw for Android (v2026.11.13 — Native ARM64)!
+  * Package manager:  pkg update && pkg install <pkg>
+  * OpenClaw CLI:     openclaw --version
+  * Shizuku shell:    rish -c "<command>"
+  * Fix paths:        ow-fix-paths
+  * Notifications:    ow-notify post -t "OpenClaw" -m "Done"

@@ -1,0 +1,6 @@
+OpenClaw for Android
+Copyright 2026 Yhoanes (https://github.com/Yhoanes)
+
+This product includes software developed by the OpenClaw project (https://github.com/openclaw/openclaw, MIT License)
+and the standalone ARM64 Android Bionic runtime, Rust bootstrap engine, and host architecture
+engineered by Yhoanes.

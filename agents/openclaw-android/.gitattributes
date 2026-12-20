@@ -1,0 +1,19 @@
+* text=auto eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.env text eol=lf
+core/tools/* text eol=lf
+core/tools/rish_shizuku.dex binary
+env/overlay/bin/* text eol=lf
+env/overlay/bin/ow-box binary
+env/overlay/bin/rg binary
+env/overlay/libexec/* text eol=lf
+env/pkg/** text eol=lf
+*.zst binary
+*.part-* binary
+*.so binary
+*.jar binary
+*.dex binary
+*.png binary
+*.jpg binary
+*.jpeg binary

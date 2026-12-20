@@ -1,0 +1,17 @@
+#!/system/bin/sh
+# OpenClaw native Rust daemon launcher (zero-Python), with automatic fallback.
+SELF_DIR="${0%/*}"
+PREFIX="${PREFIX:-$(cd "$SELF_DIR/.." 2>/dev/null && pwd || echo /data/data/com.ow.app/files/usr)}"
+export PREFIX
+for BOX in "$PREFIX/bin/ow-box"; do
+    if [ "${OW_DISABLE_RUST_BOX:-0}" != "1" ] && [ -x "$BOX" ]; then
+        if "$BOX" --probe >/dev/null 2>&1; then
+            exec "$BOX" daemon "$@"
+        fi
+    fi
+done
+if [ -x "$PREFIX/bin/python3" ]; then
+    exec "$PREFIX/bin/python3" "$PREFIX/libexec/ow-daemon.py" "$@"
+fi
+echo "Usage: ow-daemon <start|stop|status|list|clear|remove|add>"
+exit 0
