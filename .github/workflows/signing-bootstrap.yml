@@ -60,7 +60,7 @@ jobs:
             echo "$PASS" > "$KS/$slug.pass"
             echo "$slug keystore generated (fingerprint below)"
             keytool -list -keystore "$KS/$slug.keystore" -storepass "$PASS" -alias "$slug-release" \
-              | grep -E "SHA256:" || true
+              | grep -E "SHA-256|SHA256:" || true
           done
 
       - name: Store identities as encrypted repository secrets
@@ -109,7 +109,7 @@ jobs:
           for slug in OPENCLAW KILO OPENCODE ZCODE ANTIGRAVITY; do
             echo "## $slug" >> "$GITHUB_STEP_SUMMARY"
             keytool -list -keystore "$KS/$slug.keystore" -storepass "$(cat "$KS/$slug.pass")" \
-              -alias "$slug-release" 2>/dev/null | grep -E "SHA256:" >> "$GITHUB_STEP_SUMMARY" || true
+              -alias "$slug-release" 2>/dev/null | grep -E "SHA-256|SHA256:" | tee -a "$GITHUB_STEP_SUMMARY" || true
           done
           echo "Fingerprints recorded in the job summary. Store them with your release-verification records."
           rm -rf "$KS"
