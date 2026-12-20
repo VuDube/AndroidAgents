@@ -1,0 +1,77 @@
+name: import-upstream
+
+# One-way, integrity-checked import of the five upstream app repositories at
+# their pinned commits (manifests/upstream-pins.json), executed on GitHub-hosted
+# runners. GITHUB_TOKEN (contents: write) commits each app as a clearly
+# separated directory: agents/<slug>/ - byte-identical to upstream.
+#
+# Fail-closed: a fetched HEAD must exactly equal the pinned commit or the job
+# aborts. Idempotent: apps already imported at their pin (agents/<slug>/.upstream-verified)
+# are skipped, so re-runs are safe no-ops.
+#
+# NOTE: commits made with GITHUB_TOKEN do not trigger other workflows by
+# design; build-and-release.yml chains via the workflow_run event.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-upstream.yml"
+      - "manifests/upstream-pins.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-upstream
+  cancel-in-progress: false
+
+jobs:
+  import:
+    name: "Import 5 upstream repos (pinned, fail-closed)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out unified repo
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Import upstream repositories at pinned commits
+        run: |
+          set -euo pipefail
+          git config user.name "androidagents-import-bot"
+          git config user.email "actions@github.com"
+          changed=0
+          for slug in openclaw-android kilo-android opencode-android zcode-android antigravity-android; do
+            PIN="$(python3 -c "import json;print(json.load(open('manifests/upstream-pins.json'))['pins']['$slug']['pinned_commit'])")"
+            if [ -f "agents/$slug/.upstream-verified" ] && [ "$(cat "agents/$slug/.upstream-verified")" = "$PIN" ]; then
+              echo "::notice::$slug already imported at ${PIN:0:12} - skipping"
+              continue
+            fi
+            rm -rf "/tmp/mirror-$slug"
+            git init -q "/tmp/mirror-$slug"
+            git -C "/tmp/mirror-$slug" remote add origin "https://github.com/Yhoanes/$slug.git"
+            git -C "/tmp/mirror-$slug" fetch -q --depth 1 origin "$PIN"
+            GOT="$(git -C "/tmp/mirror-$slug" rev-parse FETCH_HEAD)"
+            if [ "$GOT" != "$PIN" ]; then
+              echo "::error::FATAL: $slug fetched $GOT but pinned commit is $PIN - aborting"
+              exit 1
+            fi
+            rm -rf "agents/$slug"
+            mkdir -p "agents/$slug"
+            git -C "/tmp/mirror-$slug" archive HEAD | tar -x -C "agents/$slug"
+            printf '%s\n' "$PIN" > "agents/$slug/.upstream-verified"
+            git add "agents/$slug"
+            git commit -q -m "androidagents: import $slug @ ${PIN:0:12} (byte-identical upstream mirror)"
+            echo "::notice::$slug imported at ${PIN:0:12}"
+            changed=1
+          done
+          if [ "$changed" -eq 1 ]; then
+            python3 tools/generate-import-manifests.py
+            git add manifests/
+            git commit -q -m "androidagents: generate import manifests (vendor-index, binaries-manifest, import-state)"
+            git push origin main
+            echo "::notice::import complete - pushing triggered build-and-release via workflow_run"
+          else
+            echo "nothing to import - tree already at pinned state"
+          fi
