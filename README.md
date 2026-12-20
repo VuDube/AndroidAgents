@@ -22,11 +22,11 @@ Five complete, zero-Gradle, deterministic-build Android applications, each embed
 | 4 | **ZCode** | `com.zc.ide` | `v4.2.0-r1` | ZCode agent IDE (MCP execution, skills, subagents, GLM-5.4 Max analysis) | 45207 | [`agents/zcode-android/`](agents/zcode-android/) |
 | 5 | **Antigravity** | `com.agy` | `v2.42.0` | [Google Antigravity](https://antigravity.google) — Gemini-powered agentic development platform | 45157 | [`agents/antigravity-android/`](agents/antigravity-android/) |
 
-Every vendored app keeps its own `LICENSE`, `NOTICE`, documentation, build system, seed agent instructions (`core/seed/AGENTS.md`), bundled skills, plugins and web control UI — **byte-identical to the pinned upstream commit** (verified by SHA-256 / git blob SHA-1 pre-flight). Large binary cores (agent userspace tarballs, `android.jar`, `r8.jar`, bootstrap images) are **not stored as loose blobs in git**; they are pinned by SHA-256 + immutable commit URL in [`manifests/binaries-manifest.json`](manifests/binaries-manifest.json) and restored deterministically — fail-closed — by [`tools/bootstrap-binaries.sh`](tools/bootstrap-binaries.sh) before any build.
+Every vendored app keeps its own `LICENSE`, `NOTICE`, documentation, build system, seed agent instructions (`core/seed/AGENTS.md`), bundled skills, plugins and web control UI — **committed byte-identical to the pinned upstream commit**, including the large binary payloads (agent cores, bootstrap images, vendored `android.jar`/`r8.jar`). The import is machine-proven, not assumed: `.github/workflows/import-upstream.yml` clones each upstream repo on GitHub-hosted runners, verifies the fetched HEAD equals the pin (fail-closed), commits it here, and records per-file SHA-256 + git blob SHA-1 proofs in [`manifests/vendor-index.json`](manifests/vendor-index.json) and [`manifests/binaries-manifest.json`](manifests/binaries-manifest.json) plus a `.upstream-verified` marker per app. [`tools/bootstrap-binaries.sh`](tools/bootstrap-binaries.sh) remains the fail-closed repair path for any missing or corrupted payload (immutable pinned URLs + SHA-256 verification).
 
 ## Download the APKs
 
-All five production APKs are attached to this repository's [**Releases**](../../releases) as raw `.apk` files (direct download, per §15.8 of the APEX Product Brief), together with `SHA256SUMS.txt`, signing-certificate fingerprint and release notes.
+All five production APKs are attached to this repository's [**Releases**](../../releases) as raw `.apk` files (direct download, per §15.8 of the APEX Product Brief), together with `SHA256SUMS.txt`, signing notes and release notes.
 
 - Latest release: **https://github.com/VuDube/AndroidAgents/releases/latest**
 - Install guide (noob-friendly, with signature verification): [`docs/RELEASES.md`](docs/RELEASES.md)
@@ -34,7 +34,7 @@ All five production APKs are attached to this repository's [**Releases**](../../
 ## Build any app yourself (locally or in the cloud)
 
 ```bash
-# one-time: restore the pinned binary cores for all apps (fail-closed, SHA-256 verified)
+# integrity repair path (no-op when the imported tree is intact; fail-closed SHA-256 verify)
 ./tools/bootstrap-binaries.sh all
 
 # build one app (zero Gradle — vendored toolchain only)
@@ -45,7 +45,7 @@ cd ../zcode-android && ./build.sh                 # → dist/ZCode-v4.2.0-r1.apk
 cd ../antigravity-android && ./build.sh           # → dist/agy.apk
 ```
 
-CI does exactly this on every push that touches `agents/**` — see [`.github/workflows/android-build.yml`](.github/workflows/android-build.yml).
+CI does exactly this: [`import-upstream.yml`](.github/workflows/import-upstream.yml) imports and proves the five trees; [`build-and-release.yml`](.github/workflows/build-and-release.yml) builds all five APKs and publishes them to Releases.
 
 ## The five-minute path for total beginners
 
@@ -64,10 +64,11 @@ CI does exactly this on every push that touches `agents/**` — see [`.github/wo
 ```
 AndroidAgents/
 ├── agents/                      # the 5 vendored apps (byte-identical source trees)
-├── manifests/                   # upstream pins, binary restore manifest, app manifests, scan allowlist
-├── tools/                       # bootstrap-binaries.sh + verify-tree.sh + secret-scan.py (fail-closed)
+├── manifests/                   # upstream pins, integrity manifests, app manifests, scan allowlist
+├── tools/                       # bootstrap + verify + scan + import-manifest generators (fail-closed)
 ├── docs/                        # forensic audit, noob quickstart, offload playbook, release guide, per-app guides
 ├── signing/                     # signing-model documentation (no key material ever committed)
+├── .github/workflows/           # import-upstream → build-and-release → unified-validation → signing-bootstrap
 ├── DEVICE-PROFILE.md            # Xiaomi Redmi 15C verified profile + discovery gate
 ├── MASTER-STRATEGY.md           # the unified master development strategy (this repo's plan of record)
 ├── GOVERNANCE.md                # binding engineering rules (derived from APEX-AI-OS AGENTS.md)
@@ -79,8 +80,8 @@ AndroidAgents/
 
 - **Upstream pins** — every vendored tree records the exact upstream commit SHA in [`manifests/upstream-pins.json`](manifests/upstream-pins.json). Verification: `./tools/verify-tree.sh`.
 - **Attribution** — the upstream works are licensed Apache-2.0 with a mandatory **BY-NC overlay** (attribution + non-commercial). This repository is non-commercial, preserves every upstream `LICENSE`/`NOTICE` unmodified and credits **Yhoanes** prominently — see [`ATTRIBUTION.md`](ATTRIBUTION.md).
-- **CI/CD** — minimal-token permissions, actions pinned by full commit SHA, paths filters, concurrency cancellation, step timeouts, protected release path (APEX Product Brief §16.4).
-- **Signing** — no keystore is ever committed. A one-time authorized bootstrap stores persistent per-app signing identities as encrypted GitHub Actions secrets (§15.5); until bootstrapped, CI publishes clearly-labelled evaluation builds.
+- **CI/CD** — minimal-token permissions, actions pinned by full commit SHA, paths filters, concurrency cancellation, step timeouts (APEX Product Brief §16.4).
+- **Signing** — no keystore is ever committed. CI builds are debug-signed evaluation builds (installable, honestly labelled); a one-time authorized bootstrap stores persistent per-app signing identities as encrypted GitHub Actions secrets (§15.5).
 
 ## Credits
 
