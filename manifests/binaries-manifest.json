@@ -1,0 +1,1463 @@
+{
+  "repos": {
+    "antigravity-android": {
+      "count": 55,
+      "files": [
+        {
+          "bytes": 27192203,
+          "git_blob_sha1": "037c311e8145b13e36deb6a63d0a8a3bfb125d04",
+          "path": "tools/android.jar",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/tools/android.jar",
+          "sha256": "4fade8d5e04130bd8ccd74d5fec6c86b01ad75c3ee877ccc5d660255c4c78646"
+        },
+        {
+          "bytes": 15296058,
+          "git_blob_sha1": "54c95738abb590d1862e9eec234d9a69dd038da8",
+          "path": "tools/r8.jar",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/tools/r8.jar",
+          "sha256": "a1d7f902d56cfa8d1e8cd64aa250e63549359fcd096eb793286787b1a1e76db1"
+        },
+        {
+          "bytes": 2243,
+          "git_blob_sha1": "0d2668e0690f416e9f36123b803853f2cde1c8b2",
+          "path": "app/src/main/res/mipmap-hdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+          "sha256": "0ff520d34f12b50b911afc44b3890bb3cea980d125da2660a8740c8c572c48a4"
+        },
+        {
+          "bytes": 2243,
+          "git_blob_sha1": "0d2668e0690f416e9f36123b803853f2cde1c8b2",
+          "path": "app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+          "sha256": "0ff520d34f12b50b911afc44b3890bb3cea980d125da2660a8740c8c572c48a4"
+        },
+        {
+          "bytes": 1427,
+          "git_blob_sha1": "4dfb1b5b4ae2c37dd838377bbb9d0adb74dd393b",
+          "path": "app/src/main/res/mipmap-mdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+          "sha256": "49ef80670f33935b5cdafa8d959fca26de4b3d212a1dfebfb8400a3bce8752db"
+        },
+        {
+          "bytes": 1427,
+          "git_blob_sha1": "3c6c9a83e7ad0e2b9adc5d7e2374684c5f7c483e",
+          "path": "app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+          "sha256": "3fb4844418bece27cee8931ed53a2df2459113162f42e98ddf4078d5609cadbc"
+        },
+        {
+          "bytes": 3163,
+          "git_blob_sha1": "fe3c6668f99177c094500b36f98901ea402794dc",
+          "path": "app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+          "sha256": "1841abc9cdef0b20e344bc22e55947a5d60d533f796f79d9e215a299ac216fba"
+        },
+        {
+          "bytes": 3163,
+          "git_blob_sha1": "fe3c6668f99177c094500b36f98901ea402794dc",
+          "path": "app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+          "sha256": "1841abc9cdef0b20e344bc22e55947a5d60d533f796f79d9e215a299ac216fba"
+        },
+        {
+          "bytes": 5239,
+          "git_blob_sha1": "97c87290abaf8db1efbd13193d11881a36ae0ef8",
+          "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+          "sha256": "9cd136dcbfa1ccc179bc39a6aa371a2ae01260d6d02238a2f48eb71f1cfa8bde"
+        },
+        {
+          "bytes": 5239,
+          "git_blob_sha1": "97c87290abaf8db1efbd13193d11881a36ae0ef8",
+          "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+          "sha256": "9cd136dcbfa1ccc179bc39a6aa371a2ae01260d6d02238a2f48eb71f1cfa8bde"
+        },
+        {
+          "bytes": 7579,
+          "git_blob_sha1": "d6e58b1b7d59202c6527fdf7e07099ca45f299b7",
+          "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+          "sha256": "9c875e8dd0aae83c1b78a074d7e85dce18a9daf3a2cfea17effa6f8fb155c178"
+        },
+        {
+          "bytes": 7579,
+          "git_blob_sha1": "ac8be4cf049f837529710f88dd6b6e07cedaaad8",
+          "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+          "sha256": "77a9b76fe99ad61910510c2c0c57067eb96e080dca788cd4e30c814ef416cd23"
+        },
+        {
+          "bytes": 33031,
+          "git_blob_sha1": "07ffc634d8dcd2bd2589ba53ee30327d778082fb",
+          "path": "app/src/main/res/drawable-nodpi/ic_notification.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/app/src/main/res/drawable-nodpi/ic_notification.png",
+          "sha256": "13b5b1f223e0748f2b51da3b7d8635472c1901224a642a6da6b03db95f36b201"
+        },
+        {
+          "bytes": 33031,
+          "git_blob_sha1": "07ffc634d8dcd2bd2589ba53ee30327d778082fb",
+          "path": "app/src/main/res/drawable-nodpi/ic_launcher_logo.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/app/src/main/res/drawable-nodpi/ic_launcher_logo.png",
+          "sha256": "13b5b1f223e0748f2b51da3b7d8635472c1901224a642a6da6b03db95f36b201"
+        },
+        {
+          "bytes": 71914,
+          "git_blob_sha1": "ce40c20fb8cf3b5d4fa94888d635f6550c522deb",
+          "path": "app/src/main/res/drawable-nodpi/splash_logo.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/app/src/main/res/drawable-nodpi/splash_logo.png",
+          "sha256": "e0cd08ccd10cd8d08ccf0ba449823ee88495825c0841619618100d3ab089f51e"
+        },
+        {
+          "bytes": 53800,
+          "git_blob_sha1": "1293146da4c797490e4cfc3a9c98ff8d6fcfa4d2",
+          "path": "env/overlay/lib/libtermux-exec.so",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/env/overlay/lib/libtermux-exec.so",
+          "sha256": "9083378713c901b3311cf77ee4208f700ebff7e4ad007d2f01d1b73e20edfdd8"
+        },
+        {
+          "bytes": 9456,
+          "git_blob_sha1": "381e9aa455b0508a8468b8bf5b3d9f77ac60443a",
+          "path": "env/overlay/lib/libagy-go-dns.so",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/env/overlay/lib/libagy-go-dns.so",
+          "sha256": "632e0cff212590a50c10451b3633a35cc4cfacbd1b807c92308f549baa700198"
+        },
+        {
+          "bytes": 33031,
+          "git_blob_sha1": "07ffc634d8dcd2bd2589ba53ee30327d778082fb",
+          "path": "env/overlay/share/antigravity/logo.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/env/overlay/share/antigravity/logo.png",
+          "sha256": "13b5b1f223e0748f2b51da3b7d8635472c1901224a642a6da6b03db95f36b201"
+        },
+        {
+          "bytes": 136706,
+          "git_blob_sha1": "5e7f428cfb35b4aee61fee2888867fabd21efa88",
+          "path": "env/overlay/etc/tls/certs/java/cacerts",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/env/overlay/etc/tls/certs/java/cacerts",
+          "sha256": "40e3c531c5073e079cb541696e50119419c174b7b09ac894c3609573708b9cf9"
+        },
+        {
+          "bytes": 3692304,
+          "git_blob_sha1": "9c6953052d9dc667aaff920e97000a1f685c0f78",
+          "path": "env/overlay/bin/agy-box",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/env/overlay/bin/agy-box",
+          "sha256": "f6207ebcc2713725e46477c133b286b611ea5292269910f3b6874cfa54ebf5eb"
+        },
+        {
+          "bytes": 23592784,
+          "git_blob_sha1": "88c4edbb6db47f9ea4a658e4408234051358676e",
+          "path": "env/bootstrap/bootstrap.tar.gz",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/env/bootstrap/bootstrap.tar.gz",
+          "sha256": "776d4b90465459bcfa50060959124b9176d352cc12c5d9ffc5e754a391233b29"
+        },
+        {
+          "bytes": 15640,
+          "git_blob_sha1": "cfae951c68e1c77851b26eb1dde65fe0ae3523c3",
+          "path": "env/liblse_compat/liblse_compat.so",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/env/liblse_compat/liblse_compat.so",
+          "sha256": "4cc7cb8b13a4f5f759e3cf7e95286d0f5a8e667af63a541d245fdca31e952620"
+        },
+        {
+          "bytes": 63685,
+          "git_blob_sha1": "e10c0bc66a3bb84be7aeff4360120540d063dddc",
+          "path": "web/antigravityCascadeDone.mp3",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/web/antigravityCascadeDone.mp3",
+          "sha256": "418e24b83e5aff60296893cfe04423ce23459c06c0f3652ed06a19b6ff035c07"
+        },
+        {
+          "bytes": 30592,
+          "git_blob_sha1": "ef2dc239ab6ffd51e9d466cf13f110279c66e0a0",
+          "path": "web/antigravityActionRequired.mp3",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/web/antigravityActionRequired.mp3",
+          "sha256": "7d8ae66c7ca962634860dcf901a69494dd6c7a425a8f11fd6f2775d3cafd3ed7"
+        },
+        {
+          "bytes": 57608,
+          "git_blob_sha1": "321837238774aff34e6e96fe78955970354dd345",
+          "path": "web/antigravity-icon.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/web/antigravity-icon.png",
+          "sha256": "ae1e99ef2f557675e9e3a49b98ad4745253fa2c671b8bd1c97fd4d6aa25e14f6"
+        },
+        {
+          "bytes": 10566,
+          "git_blob_sha1": "5f65f40db2d6562bfa82056123f2a09f70be84e5",
+          "path": "web/dark.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/web/dark.png",
+          "sha256": "37d38b31e2cdc7fbbe9668aafd9e1f9ccb3bfe265fdc546a341a7d4607477da4"
+        },
+        {
+          "bytes": 10154,
+          "git_blob_sha1": "b5ac38dc7279ec69efa0ddd3b4157c35b962ac69",
+          "path": "web/light.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/web/light.png",
+          "sha256": "df5f8d84c9172accac8a1c809114cc279b2862808b730b7ef635a9da6737e147"
+        },
+        {
+          "bytes": 567,
+          "git_blob_sha1": "9a1af81458bf91fe8f2f911199803d891be881f4",
+          "path": "web/symbols-icons/icons/files/nuxt.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/web/symbols-icons/icons/files/nuxt.png",
+          "sha256": "643014eca6953ce72cd23f138564c5906e8956a4d4bf89cf2fbfe9ffb183db4b"
+        },
+        {
+          "bytes": 88278752,
+          "git_blob_sha1": "a7ddac0b22bfb886c1a875f5cb69b20cb14ee087",
+          "path": "core/language_server.tar.xz",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/core/language_server.tar.xz",
+          "sha256": "2102f778af544d3d0dfa7d8d486f947862dccfce099a37d3f45ed39ba319e49c"
+        },
+        {
+          "bytes": 59672,
+          "git_blob_sha1": "cdaba3b9c5dfd898840ba774bdfdd92b3ad5a5bd",
+          "path": "core/tools/rish_shizuku.dex",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/core/tools/rish_shizuku.dex",
+          "sha256": "4ce491f33b1c667ee9bc3ca86aa71c31439ab9cfcebde721d635e2a745434792"
+        },
+        {
+          "bytes": 35272,
+          "git_blob_sha1": "e23b5870c0b758a3d312becf893553634b9663dc",
+          "path": "core/tools/rish_agy.dex",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/core/tools/rish_agy.dex",
+          "sha256": "dc5adac0df3e09eb1f65d58888a3d8eb1cd731549f93d9231b026f6acbe518f7"
+        },
+        {
+          "bytes": 80320,
+          "git_blob_sha1": "0021d76041c52091578a83eefd977228ad2afd80",
+          "path": "core/glibc/libresolv.so.2",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/core/glibc/libresolv.so.2",
+          "sha256": "490093f15e8f6a5966e89f61c01887657ababeb154b755c48d91a6e2ab9888f2"
+        },
+        {
+          "bytes": 1209792,
+          "git_blob_sha1": "fbe79d8bcae9b9344b5464f7bfa987919223ef2f",
+          "path": "core/glibc/libm.so.6",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/core/glibc/libm.so.6",
+          "sha256": "6e070086457ddc46e8fbbd2ed11a63bb0a394e9eeb41bbfbe1825aa286f9cbb1"
+        },
+        {
+          "bytes": 15640,
+          "git_blob_sha1": "cfae951c68e1c77851b26eb1dde65fe0ae3523c3",
+          "path": "core/glibc/liblse_compat.so",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/core/glibc/liblse_compat.so",
+          "sha256": "4cc7cb8b13a4f5f759e3cf7e95286d0f5a8e667af63a541d245fdca31e952620"
+        },
+        {
+          "bytes": 2368240,
+          "git_blob_sha1": "f0777de09e2cb1c6e4c05f3c1fb363e0ea55d8dd",
+          "path": "core/glibc/libc.so.6",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/core/glibc/libc.so.6",
+          "sha256": "cb7b001c0d4030119eb9010ae2d747fcbc51108cfb1e0940fa78618d78dc9ae9"
+        },
+        {
+          "bytes": 729184,
+          "git_blob_sha1": "0587f6a422b7fb6ffb8242563884761d217ed4e6",
+          "path": "core/glibc/libgcc_s.so.1",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/core/glibc/libgcc_s.so.1",
+          "sha256": "22d5db25fece632754f7a0fb1c6586eb6e93eab6a5866da487b86f115d4e389d"
+        },
+        {
+          "bytes": 70520,
+          "git_blob_sha1": "a0e43d28c5bc8f2b912ebd675153dd1e0a13f524",
+          "path": "core/glibc/librt.so.1",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/core/glibc/librt.so.1",
+          "sha256": "a941a6c9eb45597c47597e7711e8cd24b039eb488f20337d2a96e35c22daf327"
+        },
+        {
+          "bytes": 69968,
+          "git_blob_sha1": "a2d2a2f23b95b69b493532fbce865c8f7fd945b2",
+          "path": "core/glibc/libdl.so.2",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/core/glibc/libdl.so.2",
+          "sha256": "9c8504547ea2ae94146760551135ae49b19659ee3f6d913c1f2f055695a7fce7"
+        },
+        {
+          "bytes": 69776,
+          "git_blob_sha1": "1e28c62316add405e7d218e86cebe97ff8404404",
+          "path": "core/glibc/libnss_dns.so.2",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/core/glibc/libnss_dns.so.2",
+          "sha256": "1eaa206e5e1c7e5f983038de9c2c9aabb76337334c2f4e9fa46fe8058ebe7dbe"
+        },
+        {
+          "bytes": 70352,
+          "git_blob_sha1": "f379dad392d124ee458f97a5e29cf10b98e36bee",
+          "path": "core/glibc/libpthread.so.0",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/core/glibc/libpthread.so.0",
+          "sha256": "adf2a3b38694cdd6b8e6c08f56a64786420cb20d736ceece48c3871147357ff2"
+        },
+        {
+          "bytes": 69776,
+          "git_blob_sha1": "0884c2b64ec05cca3abd91907984edb3c9726e3e",
+          "path": "core/glibc/libnss_files.so.2",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/core/glibc/libnss_files.so.2",
+          "sha256": "068976beb57afd439680a9c9ad72652562088efd50bd68e722144003632f5c96"
+        },
+        {
+          "bytes": 242560,
+          "git_blob_sha1": "ca9b2471e72e11b48e9fc577ea6c5d17875862b8",
+          "path": "core/glibc/ld-linux-aarch64.so.1",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/core/glibc/ld-linux-aarch64.so.1",
+          "sha256": "ca4af7c4022222bb405b0b601d818506ea608a2242f3cce43bd0b56b71f94530"
+        },
+        {
+          "bytes": 26291968,
+          "git_blob_sha1": "21b0dd364e12a5a61b37e0dc2efd2982bbe0a1c1",
+          "path": "plugins/craft-anything/mcp/bin/craft-anything-cli",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/plugins/craft-anything/mcp/bin/craft-anything-cli",
+          "sha256": "c58a7a262807f346a5baf938d82b4d988eb03f6802a7a49f6fc5ee618811cc38"
+        },
+        {
+          "bytes": 1476128,
+          "git_blob_sha1": "f1e451e228461609f9a203eaced2c8cce194098b",
+          "path": "plugins/craft-anything/mcp/bin/ghidra-arm64/sleigh",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/plugins/craft-anything/mcp/bin/ghidra-arm64/sleigh",
+          "sha256": "f72bdfabd39bab783d069c235be9c03ab825501b7d828160466ed80f5c2d7c57"
+        },
+        {
+          "bytes": 3684400,
+          "git_blob_sha1": "992d26ac16380ff22c7c7df74de60a6c2cc65e1d",
+          "path": "plugins/craft-anything/mcp/bin/ghidra-arm64/decompile",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/plugins/craft-anything/mcp/bin/ghidra-arm64/decompile",
+          "sha256": "60529ffd9a0ba9bf3a63dfbd11d10917a8ee81db665efe124a62c19fc780cfa8"
+        },
+        {
+          "bytes": 988100,
+          "git_blob_sha1": "44cd32ea6256fc363cf5aceb3323ce3909ff881b",
+          "path": "docs/assets/craft_anything_overview.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/docs/assets/craft_anything_overview.jpg",
+          "sha256": "2a0713d09372177bb9c2ee3aa1b9ae62d73d9568023023917a7ec13530be9ced"
+        },
+        {
+          "bytes": 428504,
+          "git_blob_sha1": "af48561804167419f0233828f38d67b12f6746b9",
+          "path": "docs/assets/settings_general.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/docs/assets/settings_general.jpg",
+          "sha256": "979afbbfb2dd9ec1b6add1b8a7f68a356a67bfb6989da8667b3d4c9c5a1a6d0b"
+        },
+        {
+          "bytes": 1012185,
+          "git_blob_sha1": "2ebf005347b97b921941cce72bcc6a4ef49d2fa3",
+          "path": "docs/assets/reverse_engineering_voice_demo.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/docs/assets/reverse_engineering_voice_demo.jpg",
+          "sha256": "294ca95667e88ba670a5ebb5af4da54a4cad7d7ee4487ff5a2bd7aa769caba25"
+        },
+        {
+          "bytes": 1279271,
+          "git_blob_sha1": "3380180b5c4195d5c702007a68f34896d41acfd8",
+          "path": "docs/assets/craft_anything_mcp_tools.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/docs/assets/craft_anything_mcp_tools.jpg",
+          "sha256": "8011307d619b5c1a77e15c6e15040721e57266c9742d5279722b7cec4d5f1cbd"
+        },
+        {
+          "bytes": 190400,
+          "git_blob_sha1": "ca95fc3f9c929cfc9ba5be9927c38dcfebc58b29",
+          "path": "docs/assets/hero_home.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/docs/assets/hero_home.jpg",
+          "sha256": "f2a23c97b5bf98973827be741335b818f3dbe514c125126a65a84b57dd123dee"
+        },
+        {
+          "bytes": 52437,
+          "git_blob_sha1": "ae09722ba1847c65062f68e773425ab640cf3fd6",
+          "path": "docs/assets/customizations_marketplace.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/docs/assets/customizations_marketplace.jpg",
+          "sha256": "e27b9cc4f40a929b590e0503c8147fa42ac87392375d490c29740b5da20e7b50"
+        },
+        {
+          "bytes": 567290,
+          "git_blob_sha1": "7d331db9e8dc5fa65887f6abc5171b45b99c8afb",
+          "path": "docs/assets/workspace_subagents.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/docs/assets/workspace_subagents.jpg",
+          "sha256": "91dfcfdf0775fee24e66afb71676c88097c0b8505d304f91a3009d0d44d72efa"
+        },
+        {
+          "bytes": 33062,
+          "git_blob_sha1": "3db10b5b67139dc21acc12adf4a1912f9720465e",
+          "path": "docs/assets/model_selector.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/docs/assets/model_selector.jpg",
+          "sha256": "40f8dfc4b7f50ed8b471dc4f7537e6d3ebf4b2360de80ab6cf64f7f1cd19224c"
+        },
+        {
+          "bytes": 33031,
+          "git_blob_sha1": "07ffc634d8dcd2bd2589ba53ee30327d778082fb",
+          "path": "docs/assets/logo.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/docs/assets/logo.png",
+          "sha256": "13b5b1f223e0748f2b51da3b7d8635472c1901224a642a6da6b03db95f36b201"
+        },
+        {
+          "bytes": 527169,
+          "git_blob_sha1": "093c57a29be99dc00ca69909090a19e43bae4bef",
+          "path": "docs/assets/voice_chat_live.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android/138764e0d968ab8ca10181bb1ffd2dc82055807f/docs/assets/voice_chat_live.jpg",
+          "sha256": "bf00b40dbd098b42dc854808b603b8dd14dd88593a592f59d0b1fa8a476486a9"
+        }
+      ],
+      "pinned_commit": "138764e0d968ab8ca10181bb1ffd2dc82055807f"
+    },
+    "kilo-android": {
+      "count": 41,
+      "files": [
+        {
+          "bytes": 27192203,
+          "git_blob_sha1": "037c311e8145b13e36deb6a63d0a8a3bfb125d04",
+          "path": "tools/android.jar",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/tools/android.jar",
+          "sha256": "4fade8d5e04130bd8ccd74d5fec6c86b01ad75c3ee877ccc5d660255c4c78646"
+        },
+        {
+          "bytes": 15296058,
+          "git_blob_sha1": "54c95738abb590d1862e9eec234d9a69dd038da8",
+          "path": "tools/r8.jar",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/tools/r8.jar",
+          "sha256": "a1d7f902d56cfa8d1e8cd64aa250e63549359fcd096eb793286787b1a1e76db1"
+        },
+        {
+          "bytes": 870208,
+          "git_blob_sha1": "8802417a8503ff9138ae55ad23334605c3c92409",
+          "path": "tools/rust-bootstrap/prebuilt/arm64-v8a/libzstd.so",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/tools/rust-bootstrap/prebuilt/arm64-v8a/libzstd.so",
+          "sha256": "6e04caef0ba9e666ccf58a061e000fedcae705b2dfebff65f0fee0c44a90772a"
+        },
+        {
+          "bytes": 353904,
+          "git_blob_sha1": "d6bbb2b6df15d885abdfc1ee26014f755c42954e",
+          "path": "tools/rust-bootstrap/prebuilt/arm64-v8a/libkl_bootstrap.so",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/tools/rust-bootstrap/prebuilt/arm64-v8a/libkl_bootstrap.so",
+          "sha256": "90254bcd9b3d70fcf74b82ab70f757d4fee5ea614fd9e993ee226dbe74a90310"
+        },
+        {
+          "bytes": 6065,
+          "git_blob_sha1": "f899e6ecd703a000175ab69f7c75db0d36585cd1",
+          "path": "app/src/main/res/mipmap-hdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+          "sha256": "8bd4fdc1af8db57d45034d10179836d2af0c57bab13c572b1a9bc2a7af0c82d5"
+        },
+        {
+          "bytes": 4917,
+          "git_blob_sha1": "cc940897d0c871f44bcfc0ac2d911f8e47f6f003",
+          "path": "app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+          "sha256": "9583dfb43ee50d95587515725302a75e5e36cf31cb5c2eb77a75426ca62d9983"
+        },
+        {
+          "bytes": 3554,
+          "git_blob_sha1": "042d64c45663767e78dc680bd95c66ce412922d9",
+          "path": "app/src/main/res/mipmap-mdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+          "sha256": "2be5759d8149134215f5e2c6a5fe408843f8115cd63ffde6e641010452f2c24f"
+        },
+        {
+          "bytes": 2823,
+          "git_blob_sha1": "d41e9fb70942b9607dc5a05f4841b1ae0eca98e2",
+          "path": "app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+          "sha256": "86735689b668ab89e7fad31e76354bdacb514c5593b10724c3d26b68664f8430"
+        },
+        {
+          "bytes": 8831,
+          "git_blob_sha1": "dd27fc035ef5bc2f3532303c958e1d72dc0c8b47",
+          "path": "app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+          "sha256": "b1eaa7598fe57bb615e64a0b0b9e73806c043074c80c2509ec55709b169f7ccd"
+        },
+        {
+          "bytes": 6986,
+          "git_blob_sha1": "4b8f8483ec18882c732d1e8bb0452ddfa9dcf54e",
+          "path": "app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+          "sha256": "6a78b23c3e59b4e9950020e2af87b79f72ceb03df5a6bda0e39d6151e334f9dc"
+        },
+        {
+          "bytes": 15989,
+          "git_blob_sha1": "b681b69ac55f4e6a52d9d7ad078a77c8d793da03",
+          "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+          "sha256": "48aff68cba4d8255d3dd8d2d29c53b8d215c8a891a2c0b32983f0b3ed502bbd3"
+        },
+        {
+          "bytes": 12578,
+          "git_blob_sha1": "689bbf2a377dcec59c6668f01a217a6ba878b508",
+          "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+          "sha256": "6c8699cc5f14467f2e67e0a23b5b0d3714929abc3c0d269d4fc801105924fc54"
+        },
+        {
+          "bytes": 24544,
+          "git_blob_sha1": "59cb124587089bb77327d943cd6dd373d43d253a",
+          "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+          "sha256": "dacec018e87123b9e21c744a9c97fd4acbbe8a9d9faadbaa0143fa91e95d1c41"
+        },
+        {
+          "bytes": 19062,
+          "git_blob_sha1": "695dcf6e36f3455c3dc83dc630fa30ef71d7983c",
+          "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+          "sha256": "7dceb8426e1cf52727eb8329835afce90ab186d6aad2227c7119ab506835c0a9"
+        },
+        {
+          "bytes": 1418,
+          "git_blob_sha1": "844ed41d373a193f8bc46c9c36a264781844d7a2",
+          "path": "app/src/main/res/drawable-nodpi/ic_notification.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/app/src/main/res/drawable-nodpi/ic_notification.png",
+          "sha256": "7a65aff4dbd246b3a39aac93306a7e0ac14ce2cdcb3acf34b4d054f287856007"
+        },
+        {
+          "bytes": 97432,
+          "git_blob_sha1": "eabc0f8be36738ee611bb046f225e80b7e5b2930",
+          "path": "app/src/main/res/drawable-nodpi/ic_launcher_logo.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/app/src/main/res/drawable-nodpi/ic_launcher_logo.png",
+          "sha256": "d13e8765265e9e6f035347b42582b1e4a7310dad8c4530220d7bebd3f961cd87"
+        },
+        {
+          "bytes": 4644,
+          "git_blob_sha1": "90fba7e5b0657916cf7a449aa70ea8b045d0666e",
+          "path": "app/src/main/res/drawable-nodpi/ic_launcher_monochrome.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/app/src/main/res/drawable-nodpi/ic_launcher_monochrome.png",
+          "sha256": "e6271d38439733fc781f6656a17e95dfd199dc15e32126fd9c0905ef91b7fc9f"
+        },
+        {
+          "bytes": 46145,
+          "git_blob_sha1": "1ed81a798a747ef5328b9601405c4ccde05feea0",
+          "path": "app/src/main/res/drawable-nodpi/splash_logo.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/app/src/main/res/drawable-nodpi/splash_logo.png",
+          "sha256": "8c5ee4dee02de4dc25744d8d5f45811f3965992e53f35c3f7a157cf9ae404524"
+        },
+        {
+          "bytes": 9600,
+          "git_blob_sha1": "b1ed4cd4982f19ee2e2f29522059e2a2fade19f2",
+          "path": "env/overlay/lib/libkl-go-dns.so",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/env/overlay/lib/libkl-go-dns.so",
+          "sha256": "90fa15c552a5b06b0f0b969535b8b1e668d6f0ecbba3afd771b0a27cbbe3f263"
+        },
+        {
+          "bytes": 53800,
+          "git_blob_sha1": "95f86c614d3738ea7d4cd32a8b6a33b0150e4fcb",
+          "path": "env/overlay/lib/libtermux-exec.so",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/env/overlay/lib/libtermux-exec.so",
+          "sha256": "15b4de9724d151a2e345631e6339aaa85730305642842324c44bd46b1d60cd63"
+        },
+        {
+          "bytes": 489384,
+          "git_blob_sha1": "3738488b975516ba0d9abf58d86f5271f114e6c4",
+          "path": "env/overlay/lib/libpcre2-8.so",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/env/overlay/lib/libpcre2-8.so",
+          "sha256": "1e4389e8300ac7ffa1eb46de777a0af25f7eb8250a7d342e7e1987cc87d40488"
+        },
+        {
+          "bytes": 38396,
+          "git_blob_sha1": "e40da126003af41dd1c5d638b68de0c6e36b6a7a",
+          "path": "env/overlay/share/kilo/logo.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/env/overlay/share/kilo/logo.png",
+          "sha256": "607785ac6088c18cfe3d6a449559ebc7991b6cb3dfeda75f986ad720a9e4e4c2"
+        },
+        {
+          "bytes": 136706,
+          "git_blob_sha1": "5e7f428cfb35b4aee61fee2888867fabd21efa88",
+          "path": "env/overlay/etc/tls/certs/java/cacerts",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/env/overlay/etc/tls/certs/java/cacerts",
+          "sha256": "40e3c531c5073e079cb541696e50119419c174b7b09ac894c3609573708b9cf9"
+        },
+        {
+          "bytes": 4030648,
+          "git_blob_sha1": "ba0381c22a4d13ac03ad1b7b42ef52f85c5c52f0",
+          "path": "env/overlay/bin/kl-box",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/env/overlay/bin/kl-box",
+          "sha256": "27e0ee0ab85b3c89c5ecb885dcb4d2ddce0893a37f0746338fda5e36c56e81a2"
+        },
+        {
+          "bytes": 4868920,
+          "git_blob_sha1": "916139a61ef5809266509a95f877b9d31d57e118",
+          "path": "env/overlay/bin/rg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/env/overlay/bin/rg",
+          "sha256": "de4ebc5913c98bd404e8d42cf7317c3d66ec0141a07a3710447e5d628044e940"
+        },
+        {
+          "bytes": 25492177,
+          "git_blob_sha1": "9bce14ef80c8e8db0c53e3b2316d5c39614aeac2",
+          "path": "env/bootstrap/bootstrap.tar.zst",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/env/bootstrap/bootstrap.tar.zst",
+          "sha256": "571071bdb7f70079c3d9daa7f7e0e42b21036e228d5dc5da817ebfd1c465ccfc"
+        },
+        {
+          "bytes": 38396,
+          "git_blob_sha1": "e40da126003af41dd1c5d638b68de0c6e36b6a7a",
+          "path": "web/kilo-icon.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/web/kilo-icon.png",
+          "sha256": "607785ac6088c18cfe3d6a449559ebc7991b6cb3dfeda75f986ad720a9e4e4c2"
+        },
+        {
+          "bytes": 67108864,
+          "git_blob_sha1": "51f871c3c03c979cd5effa5b1521067df272a4a0",
+          "path": "core/kilo-core.tar.zst.part-aa",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/core/kilo-core.tar.zst.part-aa",
+          "sha256": "c2b282f8fd63314c62661418b1ae25973c4e6a63c84c431bf7194b90dd11d678"
+        },
+        {
+          "bytes": 57969722,
+          "git_blob_sha1": "f8ceeefe8743ca8308502cd90c399a2b4ca4ce88",
+          "path": "core/kilo-core.tar.zst.part-ab",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/core/kilo-core.tar.zst.part-ab",
+          "sha256": "05639d43a631f4d708bff224ce8c627422962a64b98b680c7ff91ea7c8371ebc"
+        },
+        {
+          "bytes": 59672,
+          "git_blob_sha1": "cdaba3b9c5dfd898840ba774bdfdd92b3ad5a5bd",
+          "path": "core/tools/rish_shizuku.dex",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/core/tools/rish_shizuku.dex",
+          "sha256": "4ce491f33b1c667ee9bc3ca86aa71c31439ab9cfcebde721d635e2a745434792"
+        },
+        {
+          "bytes": 68587,
+          "git_blob_sha1": "f50192b054bd3e5cc99d7f124d6bccf962e3e06e",
+          "path": "docs/assets/02-signin-device-oauth.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/docs/assets/02-signin-device-oauth.jpg",
+          "sha256": "edc3bd4baa38649a204915e2fc91626b59165c30966f2eab0ac74072c442c1ef"
+        },
+        {
+          "bytes": 61907,
+          "git_blob_sha1": "615b5c76555741f0d0e866642bbbc664bc131b6f",
+          "path": "docs/assets/01-welcome-splash.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/docs/assets/01-welcome-splash.jpg",
+          "sha256": "2004b582e5de8bec56a451c9cd1b0f42d36a1a79c24853d5e8e496f183e818fc"
+        },
+        {
+          "bytes": 206801,
+          "git_blob_sha1": "60451838a22ce87a3aed3cd7c30e528a594768a1",
+          "path": "docs/assets/hero.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/docs/assets/hero.jpg",
+          "sha256": "3b72e30b4c12d52fe2af95524579fd6e400bd8567eb89491786aa14b705ef2a4"
+        },
+        {
+          "bytes": 170670,
+          "git_blob_sha1": "632e2d6905b1c2a4b6f4f9bf7ff2279397c7cb1c",
+          "path": "docs/assets/08-native-arm64-plugins.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/docs/assets/08-native-arm64-plugins.jpg",
+          "sha256": "7d05b9a23cb255b2348cae44f9c3c3d349429d6eea092d97a81bf3c5de7cae31"
+        },
+        {
+          "bytes": 230704,
+          "git_blob_sha1": "faeea656e22ceb5dc7578c01b520f915bad6606c",
+          "path": "docs/assets/09-craft-anything-reversing.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/docs/assets/09-craft-anything-reversing.jpg",
+          "sha256": "dfb6af1ff79e3e1016acb8129bdf0484cc1c12299bd666aebd623d8d5b28019e"
+        },
+        {
+          "bytes": 77149,
+          "git_blob_sha1": "62ca29a397c5c641becac9a1cfa0d2b312ebbce8",
+          "path": "docs/assets/06-model-selector.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/docs/assets/06-model-selector.jpg",
+          "sha256": "0968a09f1ff3ce688b43f96d1f52f7f2d7489ce27fb3825f9c1fc1e607ce2b46"
+        },
+        {
+          "bytes": 135004,
+          "git_blob_sha1": "22bb7f363e2a3eaf0348dfd382e3dcf670b105cc",
+          "path": "docs/assets/logo.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/docs/assets/logo.png",
+          "sha256": "aac9bb905c21ab5e24713ef50ea1eee9d21e1e1093b7e3ed954c9c08a8e8ddee"
+        },
+        {
+          "bytes": 74140,
+          "git_blob_sha1": "3c0ae5a3f7ac1756cc751779d3dcac42e519b925",
+          "path": "docs/assets/03-autonomy-mode.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/docs/assets/03-autonomy-mode.jpg",
+          "sha256": "077dccc2fae15dfee5667bef259d1fbf931f4f6c1298b587eed040053dd6b89f"
+        },
+        {
+          "bytes": 78003,
+          "git_blob_sha1": "9ddc0dfb36a470c1335c684075f95d8caa5b2064",
+          "path": "docs/assets/07-local-on-device-ai.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/docs/assets/07-local-on-device-ai.jpg",
+          "sha256": "e2deb78d85393fa524a0a1b74c19f97879b0c9b7676fafdcec2a5bf0f6a0da96"
+        },
+        {
+          "bytes": 58064,
+          "git_blob_sha1": "157c67186bf2d05bf40af291443a5441fc5f3c36",
+          "path": "docs/assets/05-workbench-home.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/docs/assets/05-workbench-home.jpg",
+          "sha256": "d49f2955cf2e3e8b22fc51a5ffd35b44e18010e02fc58f5ba362fe03feed5c39"
+        },
+        {
+          "bytes": 60922,
+          "git_blob_sha1": "8f2f79769b49267fcccabb0bb53a9d80d9848edc",
+          "path": "docs/assets/04-create-workspace.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/kilo-android/6c7843cd854490b6e09846a42210ad5b1f3eb467/docs/assets/04-create-workspace.jpg",
+          "sha256": "43f99ccc43ec3733671923d8c407763612834bae4604257d11d571bc6a1727ea"
+        }
+      ],
+      "pinned_commit": "6c7843cd854490b6e09846a42210ad5b1f3eb467"
+    },
+    "openclaw-android": {
+      "count": 37,
+      "files": [
+        {
+          "bytes": 27192203,
+          "git_blob_sha1": "037c311e8145b13e36deb6a63d0a8a3bfb125d04",
+          "path": "tools/android.jar",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/tools/android.jar",
+          "sha256": "4fade8d5e04130bd8ccd74d5fec6c86b01ad75c3ee877ccc5d660255c4c78646"
+        },
+        {
+          "bytes": 15296058,
+          "git_blob_sha1": "54c95738abb590d1862e9eec234d9a69dd038da8",
+          "path": "tools/r8.jar",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/tools/r8.jar",
+          "sha256": "a1d7f902d56cfa8d1e8cd64aa250e63549359fcd096eb793286787b1a1e76db1"
+        },
+        {
+          "bytes": 870208,
+          "git_blob_sha1": "8802417a8503ff9138ae55ad23334605c3c92409",
+          "path": "tools/rust-bootstrap/prebuilt/arm64-v8a/libzstd.so",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/tools/rust-bootstrap/prebuilt/arm64-v8a/libzstd.so",
+          "sha256": "6e04caef0ba9e666ccf58a061e000fedcae705b2dfebff65f0fee0c44a90772a"
+        },
+        {
+          "bytes": 382304,
+          "git_blob_sha1": "c2f3bca599f53adeb5a4712388cb5ee295546a33",
+          "path": "tools/rust-bootstrap/prebuilt/arm64-v8a/libow_bootstrap.so",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/tools/rust-bootstrap/prebuilt/arm64-v8a/libow_bootstrap.so",
+          "sha256": "52e88552cd42eb4ac5afeabed2508878ab4dcece0f5a9ef2d7a46d5cff377e6d"
+        },
+        {
+          "bytes": 4439,
+          "git_blob_sha1": "a8bc5d99846f752a5e03430938370291c2afd80a",
+          "path": "app/src/main/res/mipmap-hdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+          "sha256": "3d0d64ecf1577570c14ab4b0abec6bf85d709d472d7f1af78bdebc2189e56c1a"
+        },
+        {
+          "bytes": 4398,
+          "git_blob_sha1": "62eae8797c13d1fba7f8439918a30616c7066d8a",
+          "path": "app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+          "sha256": "30d1a44a43d64e5bd09d95850a12063a67baca3bb84332f92c0c1a3fad5bfd2e"
+        },
+        {
+          "bytes": 2706,
+          "git_blob_sha1": "30af776739efea02c7264ab4ed8d616ae6f80d88",
+          "path": "app/src/main/res/mipmap-mdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+          "sha256": "b8c6ecea42c2199892f90fdf24a1a074b978a5d3fadaa3c94e012f95bac8bd0e"
+        },
+        {
+          "bytes": 2687,
+          "git_blob_sha1": "521afd7b044a7250e02235b6ee76d901400c14ee",
+          "path": "app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+          "sha256": "095703985f7953769d67a752fd72b8ea009ba4fac7e57a0b4835cd1e4d9808a0"
+        },
+        {
+          "bytes": 6275,
+          "git_blob_sha1": "7f9223a6c0636a0f160149388d4caa5ec4656102",
+          "path": "app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+          "sha256": "e67037ce1528667106cd452f591f7829160eb1c5113f211550c2fa499d0ccd7e"
+        },
+        {
+          "bytes": 6224,
+          "git_blob_sha1": "d42ceb6c776a06c0afeac155e3812d00185fe4fd",
+          "path": "app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+          "sha256": "d16fd0f364c01c24131732636c129a91895615b991fbf820a2b1441bbd559709"
+        },
+        {
+          "bytes": 10631,
+          "git_blob_sha1": "78473d7f17e9308deb9a36b10ee6195781f3e015",
+          "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+          "sha256": "1d996936238d0322a47ae0c3cf3cc5517a5f0f773cf3efe31c9ee3adec6c9319"
+        },
+        {
+          "bytes": 10544,
+          "git_blob_sha1": "3d9294d24de2cc6a3a8a1f9cb42e6469269cc22a",
+          "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+          "sha256": "b9dc119f339002980e8d888cbcb12b848d9b74bb683ce67be182bb8bc7a84039"
+        },
+        {
+          "bytes": 15402,
+          "git_blob_sha1": "3583d173a2104e4a5f504a03e1e7962a8a89f075",
+          "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+          "sha256": "61643a79a32f99cc59dabd0fc31e7cc01fb3e703ac90e0ac783609dcd056c090"
+        },
+        {
+          "bytes": 15262,
+          "git_blob_sha1": "fabbbaddacb06744a3484c9a223374e8e0d8a08d",
+          "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+          "sha256": "76a30756f21fa28f1cc69d9cc86425cf21c7c2a51e6eaa98da70b11051bca7f5"
+        },
+        {
+          "bytes": 1652,
+          "git_blob_sha1": "c35dd2bfd7f7a0b6970c9d78c78213bb9b68c859",
+          "path": "app/src/main/res/drawable-nodpi/ic_notification.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/app/src/main/res/drawable-nodpi/ic_notification.png",
+          "sha256": "8f386af1480787eccb6d75b92b273491593eaa29785cda5bd854fb6b872c0968"
+        },
+        {
+          "bytes": 76881,
+          "git_blob_sha1": "a5b0e7c84863f7e6c7ee5174281138ac8cf4ca84",
+          "path": "app/src/main/res/drawable-nodpi/ic_launcher_logo.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/app/src/main/res/drawable-nodpi/ic_launcher_logo.png",
+          "sha256": "dc0a7e69903790a50ea7f3841a64a9d6aaaf4c89b5a5f7e8cb3f871a5f3b7522"
+        },
+        {
+          "bytes": 25964,
+          "git_blob_sha1": "d4bac9c869c2c21693bfb74b77d092f97f564755",
+          "path": "app/src/main/res/drawable-nodpi/splash_logo.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/app/src/main/res/drawable-nodpi/splash_logo.png",
+          "sha256": "e42455e40bf6e99e1f37a15782f2e445dad6d37248dcf8f603f4cd91a294e87d"
+        },
+        {
+          "bytes": 53800,
+          "git_blob_sha1": "b5433c5a07b37ad2d380e8ace5cf11f1b5b5ec2d",
+          "path": "env/overlay/lib/libtermux-exec.so",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/env/overlay/lib/libtermux-exec.so",
+          "sha256": "cfb1225e7877883c5a9e9bec03d26652a7d6b0af0032294033d61e9793fdfdeb"
+        },
+        {
+          "bytes": 489384,
+          "git_blob_sha1": "a9f15b7fd35e1b52cf8cf02dfa14505cf377f439",
+          "path": "env/overlay/lib/libpcre2-8.so",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/env/overlay/lib/libpcre2-8.so",
+          "sha256": "7121390fedbf5d64c7061b83ccd8b235ebb1e3b1d6c02d0ad39497abd46ee3a6"
+        },
+        {
+          "bytes": 9456,
+          "git_blob_sha1": "0c68a9c160ed6b6fadbee1e465ebfe71704a961e",
+          "path": "env/overlay/lib/libow-go-dns.so",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/env/overlay/lib/libow-go-dns.so",
+          "sha256": "bc1360691ecb4e5dd3e4d61db0934f02cd017ea11fb758b71985cd69d2594602"
+        },
+        {
+          "bytes": 15402,
+          "git_blob_sha1": "3583d173a2104e4a5f504a03e1e7962a8a89f075",
+          "path": "env/overlay/share/openclaw/logo.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/env/overlay/share/openclaw/logo.png",
+          "sha256": "61643a79a32f99cc59dabd0fc31e7cc01fb3e703ac90e0ac783609dcd056c090"
+        },
+        {
+          "bytes": 136706,
+          "git_blob_sha1": "5e7f428cfb35b4aee61fee2888867fabd21efa88",
+          "path": "env/overlay/etc/tls/certs/java/cacerts",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/env/overlay/etc/tls/certs/java/cacerts",
+          "sha256": "40e3c531c5073e079cb541696e50119419c174b7b09ac894c3609573708b9cf9"
+        },
+        {
+          "bytes": 4361016,
+          "git_blob_sha1": "37d45786a9aec43c505bdbb8151f1a2b39168a25",
+          "path": "env/overlay/bin/ow-box",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/env/overlay/bin/ow-box",
+          "sha256": "36644dc7b5ff88c873f5aab5d7636de2c8afee4838bf8b4297e5369fbce42ea2"
+        },
+        {
+          "bytes": 4868920,
+          "git_blob_sha1": "a045649f129dbc94350607abdd3a132fcac3f39d",
+          "path": "env/overlay/bin/rg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/env/overlay/bin/rg",
+          "sha256": "dd68ae7fcd021ff6032e336a5d625c066c56cf8435f48110db82d53dfb573653"
+        },
+        {
+          "bytes": 20048433,
+          "git_blob_sha1": "4f1cbe3e86a0065c78f9b0590a3c8254b5d2edd9",
+          "path": "env/bootstrap/bootstrap.tar.zst",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/env/bootstrap/bootstrap.tar.zst",
+          "sha256": "6063c4bf6b7368e88330d4e3555f920afee85b4e75f695b6099d89d46cbd5f74"
+        },
+        {
+          "bytes": 15402,
+          "git_blob_sha1": "3583d173a2104e4a5f504a03e1e7962a8a89f075",
+          "path": "web/openclaw-icon.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/web/openclaw-icon.png",
+          "sha256": "61643a79a32f99cc59dabd0fc31e7cc01fb3e703ac90e0ac783609dcd056c090"
+        },
+        {
+          "bytes": 73400320,
+          "git_blob_sha1": "893a5600c7e89df3252ea1046c6724d75e04699c",
+          "path": "core/openclaw-core.tar.zst.part-ab",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/core/openclaw-core.tar.zst.part-ab",
+          "sha256": "8ca367ef03a3c72e1a7c0d935625b14c4bd085bc5537ba4f067d3917460e5f26"
+        },
+        {
+          "bytes": 73400320,
+          "git_blob_sha1": "08484a87fd779653951cdccc94f0fea4ddcd5d89",
+          "path": "core/openclaw-core.tar.zst.part-aa",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/core/openclaw-core.tar.zst.part-aa",
+          "sha256": "a07508f2bf8d3979699e612df0ad9acd972acef3d3435db5179ad716630ccfac"
+        },
+        {
+          "bytes": 19233324,
+          "git_blob_sha1": "e762d72d8d7c1f76fd2b5a175d6558502cd0b5ff",
+          "path": "core/openclaw-core.tar.zst.part-ac",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/core/openclaw-core.tar.zst.part-ac",
+          "sha256": "2533e59f34f86a3fa77a1edd50e40d763e95a99219b80efd40d312066f8350a9"
+        },
+        {
+          "bytes": 59672,
+          "git_blob_sha1": "cdaba3b9c5dfd898840ba774bdfdd92b3ad5a5bd",
+          "path": "core/tools/rish_shizuku.dex",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/core/tools/rish_shizuku.dex",
+          "sha256": "4ce491f33b1c667ee9bc3ca86aa71c31439ab9cfcebde721d635e2a745434792"
+        },
+        {
+          "bytes": 113277,
+          "git_blob_sha1": "7b4ffb62e0a149b31d8a6ef6acb6d0b94b1465a0",
+          "path": "docs/assets/ota_updates.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/docs/assets/ota_updates.jpg",
+          "sha256": "befb62566a629539d2b0e18c5ea5615396af1255f2de41e2c35354cfe504df5f"
+        },
+        {
+          "bytes": 228830,
+          "git_blob_sha1": "790be98a1b0480d5fb8351ca7d005a1e0ac96e12",
+          "path": "docs/assets/plugins_marketplace.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/docs/assets/plugins_marketplace.jpg",
+          "sha256": "85fa54a75039211d0a3f8f05f744bcce62ab98a48c1475c97dd3379745357e2c"
+        },
+        {
+          "bytes": 135649,
+          "git_blob_sha1": "14340024dab22300145d0139f62936c038031569",
+          "path": "docs/assets/settings_models.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/docs/assets/settings_models.jpg",
+          "sha256": "fa28e7ccae8afa725f5a104fcd8083b8a453e7c81bdc18d475b7574741e7452e"
+        },
+        {
+          "bytes": 129219,
+          "git_blob_sha1": "2d36253ff4deb28ce87004bf0313169cd53c3e1c",
+          "path": "docs/assets/chat_panels.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/docs/assets/chat_panels.jpg",
+          "sha256": "88285385f94ceaab107432b2886017b2c94d0c3a646f660b123a8db1ab58e8bc"
+        },
+        {
+          "bytes": 25964,
+          "git_blob_sha1": "d4bac9c869c2c21693bfb74b77d092f97f564755",
+          "path": "docs/assets/logo.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/docs/assets/logo.png",
+          "sha256": "e42455e40bf6e99e1f37a15782f2e445dad6d37248dcf8f603f4cd91a294e87d"
+        },
+        {
+          "bytes": 259853,
+          "git_blob_sha1": "df38dacf5bef156c0ee9b441ad85a00ba9b2f294",
+          "path": "docs/assets/mcp_arm64_catalog.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/docs/assets/mcp_arm64_catalog.jpg",
+          "sha256": "fbc250cbba9ebdfb6c3e72da0166e40f57ef8209a9c9a0f71535b1a552140dbc"
+        },
+        {
+          "bytes": 175720,
+          "git_blob_sha1": "b949cae398692106a8825ef202223fb05238f715",
+          "path": "docs/assets/agents_config.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/openclaw-android/f38ada5d20af8ba2f20839171ed98ef5f1a17e12/docs/assets/agents_config.jpg",
+          "sha256": "712baa6dc310d87e7acadf388f59b15863b4e4fc63a9f0a73a257ac1025bae39"
+        }
+      ],
+      "pinned_commit": "f38ada5d20af8ba2f20839171ed98ef5f1a17e12"
+    },
+    "opencode-android": {
+      "count": 33,
+      "files": [
+        {
+          "bytes": 27192203,
+          "git_blob_sha1": "037c311e8145b13e36deb6a63d0a8a3bfb125d04",
+          "path": "tools/android.jar",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/tools/android.jar",
+          "sha256": "4fade8d5e04130bd8ccd74d5fec6c86b01ad75c3ee877ccc5d660255c4c78646"
+        },
+        {
+          "bytes": 15296058,
+          "git_blob_sha1": "54c95738abb590d1862e9eec234d9a69dd038da8",
+          "path": "tools/r8.jar",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/tools/r8.jar",
+          "sha256": "a1d7f902d56cfa8d1e8cd64aa250e63549359fcd096eb793286787b1a1e76db1"
+        },
+        {
+          "bytes": 237,
+          "git_blob_sha1": "c5a10c51825a8102728d0bdea2196d5d69782af0",
+          "path": "app/src/main/res/mipmap-hdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+          "sha256": "311993977c4a22d5a84876c28f31fc2961595293cb0ab061e0974dd7029f162e"
+        },
+        {
+          "bytes": 317,
+          "git_blob_sha1": "4be2272ae3f339034b4e01e72c1dc057b21056e2",
+          "path": "app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+          "sha256": "8496687025e3c7fbe8c7556b749cf0f672e1119ea64cee8059218955d49c583a"
+        },
+        {
+          "bytes": 189,
+          "git_blob_sha1": "4a13c2bd1c44cb2e615c17b9ab736f9b10665dfc",
+          "path": "app/src/main/res/mipmap-mdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+          "sha256": "1101ed93e8bbadde1899428c79485adcdb2c23f2a38bfdddb1bb703b1a14b729"
+        },
+        {
+          "bytes": 231,
+          "git_blob_sha1": "02c22cd1772ced7728ff2fdc27921b4b73afad59",
+          "path": "app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+          "sha256": "38aad897f0d17b755cab0caa6b6691357ebba03faabcbf0a9a86ab513857537d"
+        },
+        {
+          "bytes": 310,
+          "git_blob_sha1": "b5368b07b10e78b6e3b6407c73648a06a4891c85",
+          "path": "app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+          "sha256": "5ea7bc5412fbbad4634d5e825e51b961a2307467515b531cadbd1b321a25042a"
+        },
+        {
+          "bytes": 424,
+          "git_blob_sha1": "ee1d495a521425eab3d88e5621a7a9a614ed5bce",
+          "path": "app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+          "sha256": "6ed6ceb704da332955add7e74b94c34ad6f8a4b58abaf904dba73c228a6310c7"
+        },
+        {
+          "bytes": 532,
+          "git_blob_sha1": "219008335f97ca1394e15a5c507a7b8907934399",
+          "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+          "sha256": "29395891d28db14d4e9da2c68d3150189c4b37b5da5df96fac833f9fa68eaa09"
+        },
+        {
+          "bytes": 612,
+          "git_blob_sha1": "10444ba4251678b5cf603baee6a5504b288bef47",
+          "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+          "sha256": "168c06eeae50e22a707575752261c4ccac41b081ee777ab6c30e28df599519d0"
+        },
+        {
+          "bytes": 816,
+          "git_blob_sha1": "2b2959326c5d21eaada57272814f19d268c4417c",
+          "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+          "sha256": "33a12194b2c41f8860eff7273e994bf21b3bcc82ab1e961ed1c7f3a693a8390e"
+        },
+        {
+          "bytes": 932,
+          "git_blob_sha1": "7ae42f4e33ead100f3ea7b9583e1a9f921b43b86",
+          "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+          "sha256": "b61263ca2998be36590ede96f0fcbe02052f014103b9a5012ccfb037d6c087ed"
+        },
+        {
+          "bytes": 220,
+          "git_blob_sha1": "65e78672e537d3493b4a5b6bd547751d60913259",
+          "path": "app/src/main/res/drawable-nodpi/ic_notification.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/app/src/main/res/drawable-nodpi/ic_notification.png",
+          "sha256": "1ce5324d8c783531256dd452ba30d181e45d0b7403e19a8f52ed027903cba4f7"
+        },
+        {
+          "bytes": 869,
+          "git_blob_sha1": "8c95bb700e072f3a1ea4545e0976262740f992c9",
+          "path": "app/src/main/res/drawable-nodpi/ic_launcher_logo.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/app/src/main/res/drawable-nodpi/ic_launcher_logo.png",
+          "sha256": "1a9ecf0d30fda2778d921b7e01dbd71b749c08e38f7259673cc9b77bddb8a9f8"
+        },
+        {
+          "bytes": 869,
+          "git_blob_sha1": "8c95bb700e072f3a1ea4545e0976262740f992c9",
+          "path": "app/src/main/res/drawable-nodpi/splash_logo.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/app/src/main/res/drawable-nodpi/splash_logo.png",
+          "sha256": "1a9ecf0d30fda2778d921b7e01dbd71b749c08e38f7259673cc9b77bddb8a9f8"
+        },
+        {
+          "bytes": 53800,
+          "git_blob_sha1": "8081d24daf042ff1bcf5f8e6360df7e4a3a4eb52",
+          "path": "env/overlay/lib/libtermux-exec.so",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/env/overlay/lib/libtermux-exec.so",
+          "sha256": "4dc84285862d9c65bca03cfdb5e7edba05a9fb5bd010b2fa1fee1dd37d699426"
+        },
+        {
+          "bytes": 9456,
+          "git_blob_sha1": "381e9aa455b0508a8468b8bf5b3d9f77ac60443a",
+          "path": "env/overlay/lib/libagy-go-dns.so",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/env/overlay/lib/libagy-go-dns.so",
+          "sha256": "632e0cff212590a50c10451b3633a35cc4cfacbd1b807c92308f549baa700198"
+        },
+        {
+          "bytes": 489384,
+          "git_blob_sha1": "912deca256ddc2ac1cf7ee8cddd382d2b1b87939",
+          "path": "env/overlay/lib/libpcre2-8.so",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/env/overlay/lib/libpcre2-8.so",
+          "sha256": "9925e166eeb8d4795db2b98daf421da9446f93dca7597ae7c91ec16b21896e2c"
+        },
+        {
+          "bytes": 816,
+          "git_blob_sha1": "2b2959326c5d21eaada57272814f19d268c4417c",
+          "path": "env/overlay/share/opencode/logo.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/env/overlay/share/opencode/logo.png",
+          "sha256": "33a12194b2c41f8860eff7273e994bf21b3bcc82ab1e961ed1c7f3a693a8390e"
+        },
+        {
+          "bytes": 136706,
+          "git_blob_sha1": "5e7f428cfb35b4aee61fee2888867fabd21efa88",
+          "path": "env/overlay/etc/tls/certs/java/cacerts",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/env/overlay/etc/tls/certs/java/cacerts",
+          "sha256": "40e3c531c5073e079cb541696e50119419c174b7b09ac894c3609573708b9cf9"
+        },
+        {
+          "bytes": 4868920,
+          "git_blob_sha1": "3612f66b6164ede190f10196fe26b3c04acce1be",
+          "path": "env/overlay/bin/rg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/env/overlay/bin/rg",
+          "sha256": "cf2409f3bc746837d92e6149dd249a3fd66210cb033660426d94120717dadc52"
+        },
+        {
+          "bytes": 4368360,
+          "git_blob_sha1": "9761e56421b3f73f41fed66269d0c3e4508b3ab8",
+          "path": "env/overlay/bin/agy-box",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/env/overlay/bin/agy-box",
+          "sha256": "fb55e612d632ff41e37a6f760a407575c0b59390a11146eea71b2be21a67844e"
+        },
+        {
+          "bytes": 23592992,
+          "git_blob_sha1": "d95f0958b679b4efcd6a2f1f210351891dccef4f",
+          "path": "env/bootstrap/bootstrap.tar.gz",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/env/bootstrap/bootstrap.tar.gz",
+          "sha256": "e4625c0f9502f1da345b833f34bb3529b4e0cee19b8dcc918b035725cf9de413"
+        },
+        {
+          "bytes": 816,
+          "git_blob_sha1": "2b2959326c5d21eaada57272814f19d268c4417c",
+          "path": "web/opencode-icon.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/web/opencode-icon.png",
+          "sha256": "33a12194b2c41f8860eff7273e994bf21b3bcc82ab1e961ed1c7f3a693a8390e"
+        },
+        {
+          "bytes": 87323764,
+          "git_blob_sha1": "451886dbeed0ab33e5b8f7f0a53608e710894823",
+          "path": "core/opencode.tar.xz",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/core/opencode.tar.xz",
+          "sha256": "25ff32b213089917f03f38f65de9f9bc704d591da792af991e89ab98d8d5159b"
+        },
+        {
+          "bytes": 698928,
+          "git_blob_sha1": "c718aaf08d9f77b2a196e576d45ce2fa12d0ce3c",
+          "path": "core/tools/opencode-pty",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/core/tools/opencode-pty",
+          "sha256": "6c43cd0a0786588fed4d31037590229f73cc7a9a22efd47643ea186663d31cfd"
+        },
+        {
+          "bytes": 59672,
+          "git_blob_sha1": "cdaba3b9c5dfd898840ba774bdfdd92b3ad5a5bd",
+          "path": "core/tools/rish_shizuku.dex",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/core/tools/rish_shizuku.dex",
+          "sha256": "4ce491f33b1c667ee9bc3ca86aa71c31439ab9cfcebde721d635e2a745434792"
+        },
+        {
+          "bytes": 723468,
+          "git_blob_sha1": "0adafe537d47eb8f3871e57a1f72645fa6de7e0d",
+          "path": "docs/assets/extensions_plugins.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/docs/assets/extensions_plugins.jpg",
+          "sha256": "7296b37faf9f7e9fa86f10dd92ae0f7af31875e459aab0af2d41c67d7162d5bd"
+        },
+        {
+          "bytes": 361944,
+          "git_blob_sha1": "83b1a6164fb95c936e719b075d30b60e7c611685",
+          "path": "docs/assets/settings_experimental.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/docs/assets/settings_experimental.jpg",
+          "sha256": "19769b109f12468070663746f6cca7af27868c06bd37e9263d6cd32bdba4bce0"
+        },
+        {
+          "bytes": 573097,
+          "git_blob_sha1": "999a00457b895b6d5c8539e8794f438ae9c0f39c",
+          "path": "docs/assets/preferences_mobile.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/docs/assets/preferences_mobile.jpg",
+          "sha256": "8a027cec3eccd4315a03589019539e341402aaad63d7e241734f041b4d18f33e"
+        },
+        {
+          "bytes": 816,
+          "git_blob_sha1": "2b2959326c5d21eaada57272814f19d268c4417c",
+          "path": "docs/assets/logo.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/docs/assets/logo.png",
+          "sha256": "33a12194b2c41f8860eff7273e994bf21b3bcc82ab1e961ed1c7f3a693a8390e"
+        },
+        {
+          "bytes": 427624,
+          "git_blob_sha1": "2c14ce14e7dd5be50b6a667371c733b201c28c0f",
+          "path": "docs/assets/providers_hub.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/docs/assets/providers_hub.jpg",
+          "sha256": "55cf9f3078070f49cb10d7d5f13b37f1e40dcb52675bed67a8f0343625aef886"
+        },
+        {
+          "bytes": 487785,
+          "git_blob_sha1": "e00f7e22dfbd2db755f4fbdc0a46dfb308f7ec96",
+          "path": "docs/assets/hero_session.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/opencode-android/6a444793ca53c2a8a80866e608360b7d56cbd707/docs/assets/hero_session.jpg",
+          "sha256": "fc3ee187ee936764616147a9bb4bfb4aefe2db242955a40e954f6404f7320831"
+        }
+      ],
+      "pinned_commit": "6a444793ca53c2a8a80866e608360b7d56cbd707"
+    },
+    "zcode-android": {
+      "count": 38,
+      "files": [
+        {
+          "bytes": 27192203,
+          "git_blob_sha1": "037c311e8145b13e36deb6a63d0a8a3bfb125d04",
+          "path": "tools/android.jar",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/tools/android.jar",
+          "sha256": "4fade8d5e04130bd8ccd74d5fec6c86b01ad75c3ee877ccc5d660255c4c78646"
+        },
+        {
+          "bytes": 15296058,
+          "git_blob_sha1": "54c95738abb590d1862e9eec234d9a69dd038da8",
+          "path": "tools/r8.jar",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/tools/r8.jar",
+          "sha256": "a1d7f902d56cfa8d1e8cd64aa250e63549359fcd096eb793286787b1a1e76db1"
+        },
+        {
+          "bytes": 870208,
+          "git_blob_sha1": "8802417a8503ff9138ae55ad23334605c3c92409",
+          "path": "tools/rust-bootstrap/prebuilt/arm64-v8a/libzstd.so",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/tools/rust-bootstrap/prebuilt/arm64-v8a/libzstd.so",
+          "sha256": "6e04caef0ba9e666ccf58a061e000fedcae705b2dfebff65f0fee0c44a90772a"
+        },
+        {
+          "bytes": 354112,
+          "git_blob_sha1": "97960c70c4139389eea1ca14925ae625dcf492fb",
+          "path": "tools/rust-bootstrap/prebuilt/arm64-v8a/libzc_bootstrap.so",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/tools/rust-bootstrap/prebuilt/arm64-v8a/libzc_bootstrap.so",
+          "sha256": "f6c617758d2073cede71d36ef3856a5f99cdf3db664a6a0c097a9c46037b1c84"
+        },
+        {
+          "bytes": 3539,
+          "git_blob_sha1": "a01c5cff9a61da0663a615084d20d4afbda165ba",
+          "path": "app/src/main/res/mipmap-hdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+          "sha256": "04410fb1e4945f43dbaacbd41d43032655afcf272fd883ae76086fa8f46a40c8"
+        },
+        {
+          "bytes": 2960,
+          "git_blob_sha1": "260f30511dde47d51cd01165a73bfa987e38d865",
+          "path": "app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+          "sha256": "53a99c4cf513d47ba14cde55964b077d32b6a27bee6e79e07d4228b3894edb5c"
+        },
+        {
+          "bytes": 2519,
+          "git_blob_sha1": "4fc51a73d628c23d65ae26207b220ec628e197e1",
+          "path": "app/src/main/res/mipmap-mdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+          "sha256": "6a1be48143a8ecdb9222b737776ff1a3669942ed0cd17a5e045ba72454e132f6"
+        },
+        {
+          "bytes": 2040,
+          "git_blob_sha1": "4f5929986b4afc1662d8943b7005825028c52442",
+          "path": "app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+          "sha256": "caa09c3c3b626f4199b6f3d86e0122c82bc67472c4ce4589a5b6b438f4075924"
+        },
+        {
+          "bytes": 5058,
+          "git_blob_sha1": "9532c747e7c80018ce759174438905e91fc80667",
+          "path": "app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+          "sha256": "360d37c3a1187c16554c62d1a439d22fd8ba5d2d1bafca909a8ff8a904ac020e"
+        },
+        {
+          "bytes": 4298,
+          "git_blob_sha1": "aabd70d597fc823cfe3390b3e510cfe3486470aa",
+          "path": "app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+          "sha256": "6389fcaea15cdd1247538926c715b94b072b8c9a5830ae8ddd8401d9d770d93d"
+        },
+        {
+          "bytes": 7938,
+          "git_blob_sha1": "bee249c086c4638076b0d469589d07e779782658",
+          "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+          "sha256": "e7031b68cf6ce9986004a8748a1bd37998985786758375c04dc44279828a479d"
+        },
+        {
+          "bytes": 6891,
+          "git_blob_sha1": "c59f6a456427aa5b8e27433e778f67b04c512d0c",
+          "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+          "sha256": "9b512345b61861b243f758ce05812f1d8d953e02820f210458e8673b50f320ce"
+        },
+        {
+          "bytes": 11490,
+          "git_blob_sha1": "0241589fa1621ba196d1ea3c06e9cf07aa79997b",
+          "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+          "sha256": "87028f3aa3fa7005cbcc140cf56abe93b48217607153fc3bdfbd9a9998d0b33a"
+        },
+        {
+          "bytes": 9916,
+          "git_blob_sha1": "b5a72817eb3854a8bb42c8aea2a65ee89fe85f7a",
+          "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+          "sha256": "b98b1b8df4a150c3e53b048870522613bbf07df9754fafd4af418c3f0e7f5a06"
+        },
+        {
+          "bytes": 2769,
+          "git_blob_sha1": "4884bf4b3ea9b92d9450df7171eaa5ae0dfc4004",
+          "path": "app/src/main/res/drawable-nodpi/ic_notification.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/app/src/main/res/drawable-nodpi/ic_notification.png",
+          "sha256": "01ff9dac8cf28d1ca5c13d8cc2fbde48ab9a2bba2afdf39d7dcf88543eb87f01"
+        },
+        {
+          "bytes": 74331,
+          "git_blob_sha1": "4e8b09b2d4e5839a0cd97a405baaf28d09e27d44",
+          "path": "app/src/main/res/drawable-nodpi/ic_launcher_logo.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/app/src/main/res/drawable-nodpi/ic_launcher_logo.png",
+          "sha256": "1a78296ee3e773e0c83bf4e6830dd2703f50797b2368ad1f340d526cef469ebd"
+        },
+        {
+          "bytes": 74331,
+          "git_blob_sha1": "4e8b09b2d4e5839a0cd97a405baaf28d09e27d44",
+          "path": "app/src/main/res/drawable-nodpi/splash_logo.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/app/src/main/res/drawable-nodpi/splash_logo.png",
+          "sha256": "1a78296ee3e773e0c83bf4e6830dd2703f50797b2368ad1f340d526cef469ebd"
+        },
+        {
+          "bytes": 53800,
+          "git_blob_sha1": "4a8633ebcd79ec68f60bd7ee650809379e1e9ffe",
+          "path": "env/overlay/lib/libtermux-exec.so",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/env/overlay/lib/libtermux-exec.so",
+          "sha256": "6275612f95a093538a64f8cd36695e41782965894b59dab74b3486c4ae5b8188"
+        },
+        {
+          "bytes": 9456,
+          "git_blob_sha1": "381e9aa455b0508a8468b8bf5b3d9f77ac60443a",
+          "path": "env/overlay/lib/libagy-go-dns.so",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/env/overlay/lib/libagy-go-dns.so",
+          "sha256": "632e0cff212590a50c10451b3633a35cc4cfacbd1b807c92308f549baa700198"
+        },
+        {
+          "bytes": 489384,
+          "git_blob_sha1": "81982a1a681869dc9e0e7312d5345539e08f1502",
+          "path": "env/overlay/lib/libpcre2-8.so",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/env/overlay/lib/libpcre2-8.so",
+          "sha256": "c4856700585b54daa38bb2f70dd25e83124af3072d50eee88cd47402219c4b49"
+        },
+        {
+          "bytes": 136706,
+          "git_blob_sha1": "5e7f428cfb35b4aee61fee2888867fabd21efa88",
+          "path": "env/overlay/etc/tls/certs/java/cacerts",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/env/overlay/etc/tls/certs/java/cacerts",
+          "sha256": "40e3c531c5073e079cb541696e50119419c174b7b09ac894c3609573708b9cf9"
+        },
+        {
+          "bytes": 4370176,
+          "git_blob_sha1": "cb8c0933abf4cdd45145381c003ff95cf4107e81",
+          "path": "env/overlay/bin/zc-box",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/env/overlay/bin/zc-box",
+          "sha256": "207c88153270ff731ae58f5d5e08966646c4b286578586b6d5677dcaa74fed9d"
+        },
+        {
+          "bytes": 4868920,
+          "git_blob_sha1": "39fdf16f29d4d255e4951cbde80f076eff315e3b",
+          "path": "env/overlay/bin/rg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/env/overlay/bin/rg",
+          "sha256": "926ee25f8fca95da2b176933c49d1f2dbbe3d0863bf7df70dd2e3e1a296b790a"
+        },
+        {
+          "bytes": 20085439,
+          "git_blob_sha1": "dd19666737dea6ec445850f3658905d0957f288e",
+          "path": "env/bootstrap/bootstrap.tar.zst",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/env/bootstrap/bootstrap.tar.zst",
+          "sha256": "229bc69e60a816f9a2d53b96e722ab7bcbc109666d12cbe5f7b15466b8fece10"
+        },
+        {
+          "bytes": 33410,
+          "git_blob_sha1": "a6623d367715baf37fd1a2589ada135afedcf6f4",
+          "path": "web/zcode-icon.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/web/zcode-icon.png",
+          "sha256": "ad0e1d32febb23d42942ab6faa32254d5647ddce38b18c276523bc7baab0e7aa"
+        },
+        {
+          "bytes": 59813584,
+          "git_blob_sha1": "25a89b8597194364d6bb14a1ff674b7473ae1005",
+          "path": "core/zcode-core.tar.zst",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/core/zcode-core.tar.zst",
+          "sha256": "5712255d709557088336872974155b0bae88d31d5855ffe5637496059e4beea1"
+        },
+        {
+          "bytes": 59672,
+          "git_blob_sha1": "cdaba3b9c5dfd898840ba774bdfdd92b3ad5a5bd",
+          "path": "core/tools/rish_shizuku.dex",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/core/tools/rish_shizuku.dex",
+          "sha256": "4ce491f33b1c667ee9bc3ca86aa71c31439ab9cfcebde721d635e2a745434792"
+        },
+        {
+          "bytes": 240689,
+          "git_blob_sha1": "57c82696164deddb303c3b342ad4f5d1462e1f5c",
+          "path": "docs/assets/usage_stats.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/docs/assets/usage_stats.jpg",
+          "sha256": "2ec97e8586b95783c662598ff2a4c728dafad28e9bd4908d65ce82976237b2d8"
+        },
+        {
+          "bytes": 323969,
+          "git_blob_sha1": "c3ddb112e062e18d948af9033ef7a7e4634fd793",
+          "path": "docs/assets/settings_skills.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/docs/assets/settings_skills.jpg",
+          "sha256": "d88167801bd6e66da58afdde69f0456c18a2ac0018b521d4deae6ced01b5b036"
+        },
+        {
+          "bytes": 314650,
+          "git_blob_sha1": "89cac8e6cd97edef52a3bb7605afd62fddf41a6a",
+          "path": "docs/assets/settings_appearance.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/docs/assets/settings_appearance.jpg",
+          "sha256": "629f0fef100ea888c1b120922f48e3d0961bac077c033c33c886604048d39c0f"
+        },
+        {
+          "bytes": 176182,
+          "git_blob_sha1": "74175f168aac6664c4b22a751beeff7dcffd6169",
+          "path": "docs/assets/settings_models.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/docs/assets/settings_models.jpg",
+          "sha256": "2b303e9e64696888a5e3c154db73cab37099cf6a2e21f19dab4d29d8bb2817da"
+        },
+        {
+          "bytes": 123463,
+          "git_blob_sha1": "fdeaf2841f1b7b126bf0f3e21a54ddfb941578ba",
+          "path": "docs/assets/settings_mcp_servers.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/docs/assets/settings_mcp_servers.jpg",
+          "sha256": "4c65a973a710e3adc87754788ef4438bc496cfcda4c663d47cd974d288513165"
+        },
+        {
+          "bytes": 190638,
+          "git_blob_sha1": "e7b48ee26d1df9c5984a697f942c0fc2b62038c8",
+          "path": "docs/assets/settings_subagents.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/docs/assets/settings_subagents.jpg",
+          "sha256": "838232a2d79ab65d43dd847746672721cf861b617efe02678af55eb3cf4063ef"
+        },
+        {
+          "bytes": 168301,
+          "git_blob_sha1": "3d23b60d64f4216267832d5e0d40ce306e3e5725",
+          "path": "docs/assets/logo.png",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/docs/assets/logo.png",
+          "sha256": "8b3453fe890576be4fb593ed378a08c3882cdf2aab928f924eb1dc3e8e354e46"
+        },
+        {
+          "bytes": 254694,
+          "git_blob_sha1": "93ae760981d226d0aa1258a0105822eae884dc9c",
+          "path": "docs/assets/mcp_live_approval.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/docs/assets/mcp_live_approval.jpg",
+          "sha256": "777edbbad2d1ab0758b54b1041c0f937b54d824c39aeb4f00a8f50a0b68b0643"
+        },
+        {
+          "bytes": 468543,
+          "git_blob_sha1": "837dcc56f06a0451997cb1f4888863886ed19cc3",
+          "path": "docs/assets/agent_analysis_glm54.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/docs/assets/agent_analysis_glm54.jpg",
+          "sha256": "7b45965606e7730e69abe7b2023a2ad40ec303063507fe29e997d073b343b6a3"
+        },
+        {
+          "bytes": 325306,
+          "git_blob_sha1": "a4e07c805c77cee0f17ea4fcc2923efdd1179f3c",
+          "path": "docs/assets/plugin_marketplace.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/docs/assets/plugin_marketplace.jpg",
+          "sha256": "2d70838358cab61d2a145a338e962beb3b88ab6542b788bdc2184b4c159605fb"
+        },
+        {
+          "bytes": 138550,
+          "git_blob_sha1": "66fe270bdb3ed80649d96dafadd6c1253c7dda12",
+          "path": "docs/assets/home_workspace.jpg",
+          "pinned_url": "https://raw.githubusercontent.com/Yhoanes/zcode-android/055e6f2498827617aea1030f6b5d5af876d6692d/docs/assets/home_workspace.jpg",
+          "sha256": "eb96f319e9128f4835c682e71466d51d2508a49075a80f550ec818e323f1af13"
+        }
+      ],
+      "pinned_commit": "055e6f2498827617aea1030f6b5d5af876d6692d"
+    }
+  },
+  "schema": "androidagents.binaries-manifest/1"
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "androidagents.import-state/1",
+  "state": {
+    "antigravity-android": {
+      "binaries": 55,
+      "files_total": 802,
+      "imported_at_utc": "2026-12-20T15:05:26Z",
+      "imported_commit": "138764e0d968ab8ca10181bb1ffd2dc82055807f",
+      "release_pin": {
+        "published": "2026-12-18T23:07:01Z",
+        "tag": "v2.42.0"
+      }
+    },
+    "kilo-android": {
+      "binaries": 41,
+      "files_total": 485,
+      "imported_at_utc": "2026-12-20T15:05:24Z",
+      "imported_commit": "6c7843cd854490b6e09846a42210ad5b1f3eb467",
+      "release_pin": {
+        "published": "2026-12-06T12:11:22Z",
+        "tag": "v1.0.0-r2"
+      }
+    },
+    "openclaw-android": {
+      "binaries": 37,
+      "files_total": 498,
+      "imported_at_utc": "2026-12-20T15:05:23Z",
+      "imported_commit": "f38ada5d20af8ba2f20839171ed98ef5f1a17e12",
+      "release_pin": {
+        "published": "2026-12-03T04:09:03Z",
+        "tag": "v2026.12.1-r1"
+      }
+    },
+    "opencode-android": {
+      "binaries": 33,
+      "files_total": 258,
+      "imported_at_utc": "2026-12-20T15:05:25Z",
+      "imported_commit": "6a444793ca53c2a8a80866e608360b7d56cbd707",
+      "release_pin": {
+        "published": "2026-12-18T14:01:27Z",
+        "tag": "v2.6.4-r1"
+      }
+    },
+    "zcode-android": {
+      "binaries": 38,
+      "files_total": 503,
+      "imported_at_utc": "2026-12-20T15:05:25Z",
+      "imported_commit": "055e6f2498827617aea1030f6b5d5af876d6692d",
+      "release_pin": {
+        "published": "2026-12-09T02:02:04Z",
+        "tag": "v4.2.0-r1"
+      }
+    }
+  }
+}
