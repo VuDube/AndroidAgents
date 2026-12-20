@@ -421,9 +421,9 @@ jobs:
               echo
             fi
             echo "### SHA-256 checksums"
-            echo "```"
+            echo '```'
             cat SHA256SUMS.txt
-            echo "```"
+            echo '```'
             echo
             echo "The five applications are created and engineered by [Yhoanes](https://github.com/Yhoanes) - upstream repositories and official releases are linked in \`ATTRIBUTION.md\`."
           } > RELEASE-NOTES.md
