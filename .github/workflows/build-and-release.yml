@@ -251,6 +251,27 @@ jobs:
             exit 78
           }
 
+      - name: Fix kilo dev-mode package identity (CI working-tree patch)
+        if: matrix.slug == 'kilo-android'
+        run: |
+          set -euo pipefail
+          # ROOT CAUSE (proven on the unified-11 Kilo APK, sha256 1954bc0f...):
+          # upstream build.py --dev rewrites ONLY the manifest text
+          # (com.kl.ide -> com.kl.dev) and the core/env payloads, but ships Java
+          # sources compiled under com.kl.ide.* - so the shipped APK declares six
+          # components (launcher, 3 activities, FGS, provider) that DO NOT EXIST
+          # in classes.dex. Android instantiates
+          # com.kl.dev.ui.launcher.LauncherDarkActivity at launch ->
+          # ClassNotFoundException -> the process dies before any UI, on every
+          # device (installs fine, never opens). Secondary, upstream-wide: the
+          # manifest hardcodes versionCode=1000001/versionName=1.0.0-r1 while
+          # config/app.env declares 1000005/1.0.0-r2, and classic `aapt package`
+          # cannot override attributes already present (even upstream's own prod
+          # APK ships the stale values). This tool patches the WORKING-TREE
+          # build.py only (vendored tree stays byte-identical) and fails closed
+          # on any anchor mismatch. Post-build gate: tools/verify_shipped_apk.py.
+          python3 tools/fix_kilo_dev_package.py "agents/kilo-android"
+
       - name: Build (zero-Gradle deterministic pipeline)
         env:
           TMPDIR: ${{ runner.temp }}
@@ -349,6 +370,31 @@ jobs:
           else
             echo "evaluation" > "dist/${{ matrix.slug }}/SIGNING-${{ matrix.slug }}.txt"
             echo "signing mode: evaluation (bootstrap secrets absent) - debug-signed per signing/README.md"
+          fi
+
+      - name: Launch gate - every manifest component must exist in dex
+        run: |
+          set -euo pipefail
+          # Fail-closed gate for the exact defect class that made the
+          # unified-8/10/11 Kilo dev APK unlaunchable (manifest referenced
+          # com.kl.dev.* classes absent from classes.dex -> ClassNotFoundException
+          # at every launch). Runs on the FINAL (re-signed) artifact for EVERY
+          # app. Pure-Python binary-AndroidManifest + dex check, no network.
+          for APK in "dist/${{ matrix.slug }}"/*.apk; do
+            [ -f "$APK" ] || continue
+            python3 tools/verify_shipped_apk.py "$APK"
+          done
+          # Kilo-specific identity assertions from the app.env source of truth.
+          if [ "${{ matrix.slug }}" = "kilo-android" ]; then
+            APK="$(ls "dist/${{ matrix.slug }}"/*.apk | head -1)"
+            VC="$(grep -E '^VERSION_CODE=' agents/kilo-android/config/app.env | cut -d= -f2)"
+            VN="$(grep -E '^VERSION_NAME=' agents/kilo-android/config/app.env | cut -d= -f2)"
+            BADGING="$(aapt dump badging "$APK" | grep '^package: ')"
+            echo "$BADGING"
+            echo "$BADGING" | grep -q "package: name='com.kl.dev'" || { echo "::error::kilo APK package id is not com.kl.dev"; exit 1; }
+            echo "$BADGING" | grep -q "versionCode='$VC'" || { echo "::error::kilo APK versionCode != $VC (app.env)"; exit 1; }
+            echo "$BADGING" | grep -q "versionName='$VN'" || { echo "::error::kilo APK versionName != $VN (app.env)"; exit 1; }
+            echo "kilo identity gate OK: com.kl.dev @ versionCode=$VC versionName=$VN"
           fi
 
       - name: Upload artifact
