@@ -67,7 +67,9 @@ All five: `arm64-v8a` only, 4 GB RAM minimum, minSdk 28 (Antigravity minSdk 24),
 4. **Kilo `build.py` refuses release builds without a configured key** — correct fail-closed behavior; CI handles the evaluation path explicitly.
 5. **16 KB page-size readiness**: claimed for Kilo; JNI libs (`lib*_bootstrap.so`, `libzstd.so`) of the others are 4 KB-era builds. Redmi 15C (Helio G81 class) uses 4 KB pages — no impact on the target device; verify on any 16 KB-page device before claiming support.
 6. **antigravity `--region-bypass` flag** exists upstream — *not* used by this repo's CI (standard variant only).
-7. Upstream `web/` bundles contain minified third-party UI code — reviewed only at scan level here; treat as opaque upstream payloads pinned by hash.
+7. **Kilo `build.py --dev` ships unlaunchable APKs** (found by shipped-artifact forensics, 2026-12-28): dev mode rewrites only the manifest text + core/env payload prefixes, leaving ~100 Java sources under `com.kl.ide.*`; the resulting APK declares six `com.kl.dev.*` components absent from `classes.dex` -> `ClassNotFoundException` at every launch, on every device. *Mitigated here by `tools/fix_kilo_dev_package.py` (CI working-tree patch) + the universal `tools/verify_shipped_apk.py` launch gate; fixed release: unified-12.*
+8. **Kilo `AndroidManifest.xml` hardcodes stale version attributes** (`versionCode=1000001`/`versionName=1.0.0-r1` vs `app.env` `1000005`/`1.0.0-r2`), and classic `aapt package` ignores `--version-code/--version-name` for attributes already present - upstream's own prod APK v1.0.0-r2 ships the stale values. *Mitigated here by manifest version normalization in `tools/fix_kilo_dev_package.py`.*
+9. Upstream `web/` bundles contain minified third-party UI code — reviewed only at scan level here; treat as opaque upstream payloads pinned by hash.
 
 ## 8. Modern best-practice benchmark (why the unified layer exists)
 

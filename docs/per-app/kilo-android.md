@@ -27,3 +27,13 @@ Coding sessions with multiple parallel agents; model shopping across 500+ provid
 CI: `tools/bootstrap-binaries.sh kilo-android` → `python3 build.py` (the only app with a Python orchestrator; 520 lines, deterministic). **build.py refuses to sign a release build with a debug key** — release signing env `KL_RELEASE_KEYSTORE(+ALIAS/STORE_PASS/KEY_PASS)`; CI's evaluation mode generates an ephemeral keystore so the production package ID still ships, clearly labelled.
 
 **Unified-layer deltas: none.** Byte-identical vendoring; binaries pinned fail-closed.
+
+## Launch-failure root cause and permanent fix (2026-12-28)
+
+**Symptom:** the released dev-edition APK installed fine but never opened (the Redmi 15C report was this exact defect - it is device-independent).
+
+**Root cause (two upstream `build.py` defects, proven on the shipped artifacts):**
+1. `--dev` rewrites only the manifest text (`com.kl.ide` -> `com.kl.dev`) plus core/env payload prefixes, while all ~100 Java sources compile under `com.kl.ide.*`. The APK therefore declares six components that do not exist in `classes.dex`; Android instantiates `com.kl.dev.ui.launcher.LauncherDarkActivity` at launch and the process dies with `ClassNotFoundException` before any UI. The `UpdateApkProvider` would kill the process at provider-install even if the launcher resolved.
+2. The manifest hardcodes `versionCode=1000001`/`versionName=1.0.0-r1` (stale vs `app.env` `1000005`/`1.0.0-r2`); classic `aapt package` cannot override present attributes, so every build - including upstream's prod APK - shipped stale versions.
+
+**Permanent fix (this repository, CI working-tree only):** `tools/fix_kilo_dev_package.py` patches `build.py` (dev-source rewrite to `com/kl/dev`, BuildConfig relocation, version normalization, fail-closed gates) and `tools/verify_shipped_apk.py` gates every shipped APK on manifest<->dex component resolution. First fixed release: **unified-12** (`com.kl.dev` @ versionCode `1000005`, dex 100% `com.kl.dev`, all components resolve, persistent-identity fingerprint unchanged from unified-11 - in-place update installs cleanly over the broken builds).
